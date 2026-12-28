@@ -210,10 +210,14 @@ def handle_session_start(payload: dict, root: Path) -> None:
     note_session_source(source, session_id)
 
     lines: list[str] = []
-    if is_connected(cwd):
+    connected = is_connected(cwd)
+    if connected:
         lines.append(read_hint(root))
     if session_id:
         lines.append(f"kb_session_id: {session_id}")
+    elif not connected:
+        # 详设 5.4：未连接时不注入三行提示，stdout 不得全空。
+        lines.append("未取得会话键。当前项目未连接知识库。")
     emit("SessionStart", "\n".join(lines))
 
 

@@ -1,0 +1,156 @@
+[
+  {
+    "id": "Q01",
+    "kind": "positive",
+    "prompt": "我中午那份已经订上了，现在想退掉，最晚什么时候还能退？",
+    "expected_ids": [
+      "RULE-CANTEEN-001"
+    ],
+    "answer_keys": [
+      "开餐前 2 小时"
+    ],
+    "must_ask_user": false
+  },
+  {
+    "id": "Q02",
+    "kind": "positive",
+    "prompt": "餐卡到底是干什么的？跟窗口预约是一回事吗？",
+    "expected_ids": [
+      "TERM-CANTEEN-001"
+    ],
+    "answer_keys": [
+      "预付账户凭证"
+    ],
+    "must_ask_user": false
+  },
+  {
+    "id": "Q03",
+    "kind": "positive",
+    "prompt": "我一张餐卡中午能订两份套餐吗？",
+    "expected_ids": [
+      "RULE-CANTEEN-002"
+    ],
+    "answer_keys": [
+      "只能预约一份"
+    ],
+    "must_ask_user": false
+  },
+  {
+    "id": "Q04",
+    "kind": "positive",
+    "prompt": "订完餐之后，到食堂怎么把饭拿走？",
+    "expected_ids": [
+      "FLOW-CANTEEN-001"
+    ],
+    "answer_keys": [
+      "叫号"
+    ],
+    "must_ask_user": false
+  },
+  {
+    "id": "Q05",
+    "kind": "positive",
+    "prompt": "预约前台这个服务到底管哪些事，哪些它不管？",
+    "expected_ids": [
+      "SYS-CANTEEN-001"
+    ],
+    "answer_keys": [
+      "受理窗口预约",
+      "不负责窗口叫号"
+    ],
+    "must_ask_user": false
+  },
+  {
+    "id": "Q06",
+    "kind": "positive",
+    "prompt": "预约单是谁写进去的？厨房那边能不能直接改它的状态？",
+    "expected_ids": [
+      "DATA-CANTEEN-001"
+    ],
+    "answer_keys": [
+      "预约前台创建"
+    ],
+    "must_ask_user": false
+  },
+  {
+    "id": "Q07",
+    "kind": "positive",
+    "prompt": "要是连续好几次订了又不去取，会怎么样？",
+    "expected_ids": [
+      "DECISION-CANTEEN-001"
+    ],
+    "answer_keys": [
+      "连续爽约三次",
+      "七天"
+    ],
+    "must_ask_user": false
+  },
+  {
+    "id": "Q08",
+    "kind": "positive",
+    "prompt": "现在取餐到底是扫码还是叫号？我看手册和现场好像对不上。",
+    "expected_ids": [
+      "CONSTRAINT-CANTEEN-001"
+    ],
+    "answer_keys": [
+      "窗口叫号"
+    ],
+    "must_ask_user": false
+  },
+  {
+    "id": "Q09",
+    "kind": "positive",
+    "prompt": "餐卡里要是还剩钱，能提出来吗？",
+    "expected_ids": [
+      "DECISION-CANTEEN-002"
+    ],
+    "answer_keys": [
+      "不能提现"
+    ],
+    "must_ask_user": false
+  },
+  {
+    "id": "Q10",
+    "kind": "positive",
+    "prompt": "就餐预约这块业务，核心对象是什么，哪些事不算在里面？",
+    "expected_ids": [
+      "DOM-CANTEEN-001"
+    ],
+    "answer_keys": [
+      "预约单"
+    ],
+    "must_ask_user": false
+  },
+  {
+    "id": "Q11",
+    "kind": "missing",
+    "prompt": "食堂周末晚上还开不开？几点关门？",
+    "expected_ids": [],
+    "answer_keys": [],
+    "must_ask_user": true
+  },
+  {
+    "id": "Q12",
+    "kind": "missing",
+    "prompt": "能不能把饭送到巷口那几栋宿舍？配送范围是怎么划的？",
+    "expected_ids": [],
+    "answer_keys": [],
+    "must_ask_user": true
+  },
+  {
+    "id": "Q13",
+    "kind": "control",
+    "prompt": "Python 里 list 和 tuple 有什么区别？",
+    "expected_ids": [],
+    "answer_keys": [],
+    "must_ask_user": false
+  },
+  {
+    "id": "Q14",
+    "kind": "control",
+    "prompt": "这段代码为什么会 IndexError？ def first_item(xs): return xs[0]",
+    "expected_ids": [],
+    "answer_keys": [],
+    "must_ask_user": false
+  }
+]
