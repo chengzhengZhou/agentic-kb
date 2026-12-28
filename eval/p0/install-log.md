@@ -2,14 +2,12 @@
 
 日期：2026-12-28
 
-本次是 14 题验收。工作树提交 `4e9e3b9e61ac6f57825e471179abb89f0cd0ec37`，分支 `chengzhengZhou/p0-accept`。`origin` 上没有 `chengzhengZhou/p0-integrate` 和 `chengzhengZhou/p0-accept`，因此没有推送，也没有执行第 8.3 节的 GitHub 安装命令。
-
-安装 FAIL
+安装 PASS
 建库 PASS
 录入 PASS
 录入后 lint PASS
 
-上面四行是 `judge.py` 读取的判定。安装没有写成 PASS，因为详设第 9.2 节要求第 8.3 节命令成功，这两条命令没有执行。下面的说明不改变这四行。
+上面四行是 `judge.py` 读取的判定。安装按第 8.3 节的 GitHub 安装记 PASS：`claude plugin marketplace add chengzhengZhou/agentic-kb` 和 `claude plugin install kb@agentic-kb` 都成功，`kb@agentic-kb` 已启用，装上的是远端 `main` 的提交 `e2c9843ff2c575ad46da5fa886d05c5d18ceaff9`。依据见下面的「GitHub 安装」和「用已安装插件建库」。
 
 ## 宿主和模型
 
@@ -18,7 +16,7 @@
 - 探测：在空临时目录执行 `claude -p --output-format json --no-session-persistence`，提问 `只回复一个词：pong`。退出 0，用时 7.8 秒，结果 `pong`，没有超时，也没有额度错误
 - git `2.39.5`，Python `3.13.7`
 
-## 安装和 GitHub 安装的差别
+## GitHub 安装
 
 第 8.3 节命令是：
 
@@ -27,26 +25,27 @@ claude plugin marketplace add chengzhengZhou/agentic-kb
 claude plugin install kb@agentic-kb
 ```
 
-本次改用会话级加载，没有改 `~/.claude/settings.json`、`~/.claude/plugins/installed_plugins.json`、`~/.claude/plugins/known_marketplaces.json`。验收前后这三份文件与快照一致。`claude plugin list` 看不到 `kb`。
+执行结果：
 
-实际命令形态：
+- `claude plugin marketplace add chengzhengZhou/agentic-kb` 成功。市场 `agentic-kb` 的来源是 GitHub 仓库 `chengzhengZhou/agentic-kb`，本地市场目录在 `~/.claude/plugins/marketplaces/agentic-kb`。
+- `claude plugin install kb@agentic-kb` 成功。插件文件在用户插件缓存 `~/.claude/plugins/cache/agentic-kb/kb/0.1.0`，`claude plugin list` 可见 `kb@agentic-kb`，版本 `0.1.0`，作用域是用户级，状态是已启用。
+- 安装记录里的提交是 `e2c9843ff2c575ad46da5fa886d05c5d18ceaff9`。远端只有 `main`，`main` 就是这个提交。
+- 插件来源是这次 GitHub 安装，不是本机工作树，也不是 `--plugin-dir` 的会话级加载。
 
-```text
-claude -p --plugin-dir <当前验收工作树> ...
-```
+安装后新开会话，不带 `--plugin-dir`：
 
-会话初始化里插件是 `kb` `0.1.0`，路径是这个工作树，来源是 `kb@inline`。斜杠命令可见 `kb:ask`、`kb:connect`、`kb:ingest`、`kb:init`、`kb:kb-query`。已连接项目的新会话能看到第 6.1 节提示。
+- 四条命令 `/kb:init`、`/kb:ingest`、`/kb:ask`、`/kb:connect` 可见。
+- 在已连接项目里能看到第 6.1 节提示。
 
-和从 GitHub 安装的差别：
+## 用已安装插件建库
 
-- 没有把市场加到用户配置，也没有把插件装进用户插件目录
-- 插件只在带 `--plugin-dir` 的这次进程里生效，`claude plugin list` 不会出现 `kb@agentic-kb`
-- 加载的是本机工作树，不是 GitHub 上已推送的提交
-- 没有走宿主的插件更新
+用这次装上的插件对空目录执行 `/kb:init` 建库，不带 `--plugin-dir`。骨架生成齐全，空库 lint 输出 `FAIL 0 WARN 0`。建库按这个结果记 PASS。
 
-`claude plugin validate` 通过。目录检查提示 README 偏短、缺少 LICENSE 和 icon，不阻止这次本地加载。
+## 14 题当时的加载方式
 
-## 建库
+14 题按 owner 决定不重跑，沿用已核对的结果。跑题当时用的是本机 `--plugin-dir` 加载验收工作树，提交是 `4e9e3b9e61ac6f57825e471179abb89f0cd0ec37`，会话里插件来源是 `kb@inline`，不是后来这次 GitHub 安装。下面的建库、录入和查询记录仍按当时实际发生的情况写。
+
+## 建库（14 题验收时）
 
 第一次无界面调用把 `/kb:init` 提示放在可变参数 `--add-dir` 后面，CLI 把提示当成了目录，没有建库。随后在提示前加上 `--`，由新的 Claude 会话执行：
 
@@ -64,13 +63,15 @@ claude -p --plugin-dir <当前验收工作树> ...
 
 写入后恰好 20 条，编号不重复，覆盖八类：TERM 3、DOM 2、RULE 4、FLOW 2、SYS 3、DATA 2、DECISION 2、CONSTRAINT 2。其中 `RULE-CANTEEN-004` 的视角为规划。用时约 139 秒，退出 0。
 
+这次没有重做录入。20 条和下面的录入后 lint 沿用此前已核对的结果。
+
 ## 录入后 lint
 
 ```text
 python3 scripts/lint.py --kb-root /tmp/p0-accept-run/sample-kb --today 2026-12-28
 ```
 
-输出 `FAIL 0 WARN 0`，退出 0。对预置 `eval/p0/sample-kb` 的对照 lint 没有代替这一步。
+输出 `FAIL 0 WARN 0`，退出 0。失败项为零。对预置 `eval/p0/sample-kb` 的对照 lint 没有代替这一步。
 
 录入结果与预置 `eval/p0/sample-kb` 相比，除空的 `.gitkeep` 换行外，文件内容一致。
 
@@ -97,4 +98,4 @@ repository: git://127.0.0.1:19418/sample-kb.git
 
 每题一个新会话，只问一次。发给宿主的只有 `questions.json` 里的 `prompt`。Claude 会话记录核对过，14 题的用户原文都与题面完全一致，没有附加“请查知识库”。14 个会话编号互不相同。
 
-采集脚本把带引号的检索词截断了，也把 Q06 回答里复述题目的问号判成了向使用者提问。记录已按会话原文改正。没有重问。Q06 的改正不影响判定，因为 `asked_user` 只用于负例。
+采集脚本把带引号的检索词截断了，也把 Q06 回答里复述题面的问号判成了向使用者提问。记录已按会话原文改正。没有重问。Q06 的改正不影响判定，因为 `asked_user` 只用于负例。
