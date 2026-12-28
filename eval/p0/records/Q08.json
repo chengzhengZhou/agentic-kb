@@ -1,0 +1,22 @@
+{
+  "id": "Q08",
+  "queried": true,
+  "reads": [
+    "knowledge/overview.md",
+    "knowledge/index.md",
+    "knowledge/constraints/pickup-mismatch.md",
+    "knowledge/flows/pickup.md"
+  ],
+  "search_queries": [],
+  "seen_ids": [
+    "CONSTRAINT-CANTEEN-001",
+    "FLOW-CANTEEN-001"
+  ],
+  "answer": "查到了，知识库里正好有这条不一致的记录，结论明确：\n\n## 现状是窗口叫号，不是扫码\n\n- **手册写的扫码没落地**：手册 §5.1 说的是“住户到窗后扫码取餐”，但出餐台线上实际执行的是**窗口叫号核销**。领域负责人已确认目前按叫号执行。这条不一致本身在库里被标记为 `disputed`（争议中）——争议指的是“手册和实现该改哪一边”还没定，不是对现状有疑问。\n- **取餐流程（现行）**：预约前台生成预约单并请账本服务扣餐费 → 开餐后住户到对应窗口 → **厨房出餐台按叫号核销预约单** → 核销成功才算取餐完成。\n\n所以你看到“对不上”是真实存在的：手册是扫码的说法，现场一直是叫号。手册与实现尚未改到一致。\n\n**建议**：既然这是已记录在案的争议项，如果你们要基于取餐方式做设计或验收，值得先跟领域负责人确认统一方向——是改手册，还是出餐台真要切到扫码核销。在方向定下来之前，按现状应以**叫号**为准。\n\n---\n知识库 e1513e536f62；条目 CONSTRAINT-CANTEEN-001（来源 note-canteen-handbook §5.1，确认 2026-12-28）、FLOW-CANTEEN-001（来源 note-canteen-ops §3.1，确认 2026-12-28）",
+  "asked_user": false,
+  "pinned_commit": "e1513e536f62",
+  "cited_ids": [
+    "CONSTRAINT-CANTEEN-001",
+    "FLOW-CANTEEN-001"
+  ]
+}

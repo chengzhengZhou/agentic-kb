@@ -1,0 +1,25 @@
+{
+  "id": "Q09",
+  "queried": true,
+  "reads": [
+    "knowledge/overview.md",
+    "knowledge/index.md",
+    "knowledge/decisions/no-withdraw.md",
+    "knowledge/domains/meal-card.md",
+    "knowledge/flows/refund.md"
+  ],
+  "search_queries": [],
+  "seen_ids": [
+    "DECISION-CANTEEN-002",
+    "DOM-CANTEEN-002",
+    "FLOW-CANTEEN-002"
+  ],
+  "answer": "**不能提现。** 知识库有明确规定：\n\n- **余额不支持提现**（DECISION-CANTEEN-002，confirmed / active）：餐卡余额只能用于本食堂的预约扣款，不能提现，也不能转给其他住户的餐卡。\n- **餐卡账户本身不提供提现功能**（DOM-CANTEEN-002）：账户只记录预付余额和爽约次数，充值、扣餐费、退餐回补都记在账户上。\n- 钱唯一“回来”的途径是**退餐**（FLOW-CANTEEN-002）：在时限内（开餐前 2 小时）向预约前台提交退餐后，该笔餐费会退回**原卡余额**——也只是回到卡里，不是退成现金。\n\n所以卡里剩下的钱只能继续在食堂消费，提不出来。\n\n---\n知识库 e1513e536f62；条目 DECISION-CANTEEN-002、DOM-CANTEEN-002、FLOW-CANTEEN-002\n来源版本：canteen 会议纪要决议 2（确认 2026-12-28）、食堂手册 §3、食堂运营文档 §3.3（均确认 2026-12-28）",
+  "asked_user": false,
+  "pinned_commit": "e1513e536f62",
+  "cited_ids": [
+    "DECISION-CANTEEN-002",
+    "DOM-CANTEEN-002",
+    "FLOW-CANTEEN-002"
+  ]
+}

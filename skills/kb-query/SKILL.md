@@ -1,0 +1,35 @@
+---
+name: kb-query
+description: 当任务涉及业务术语、业务规则、业务流程、系统职责或边界、数据归属，或需要假设系统现有行为时使用。通用知识题、纯技术题、与业务现状无关的编程问题不要使用。使用者不必输入命令。
+---
+
+# kb-query
+
+按下面顺序执行。脚本路径在运行时解析：已设置 `KB_PLUGIN_ROOT` 时用该目录，否则使用含 `version-policy.json` 的插件根。不要写死安装目录。下文 `<plugin-root>` 即解析后的目录。只调用该目录下的真实脚本 `preflight.py`、`sync_mirror.py`、`search.py`。
+
+1. 执行命令：`python3 <plugin-root>/scripts/preflight.py`。失败则停止，把脚本给出的原因和修复办法告诉使用者。
+2. 从会话启动上下文里读取 `kb_session_id` 行，得到会话键。没有该行则停止，回答拿不到会话键。不要改用工作目录、进程号或仓库键。然后执行：
+   `python3 <plugin-root>/scripts/sync_mirror.py --resolve --cwd <项目根> --session <session_id> --json`
+   得到 `pinned_commit` 与 `mirror_path`。未连接则停止，回答说明未连接。项目登记的库失败时说明原因并询问，不改用默认库。
+3. 执行命令，只通过下面的接口读取已固定提交上的文件：
+   `python3 <plugin-root>/scripts/sync_mirror.py --cat AGENTS.md --session <session_id>`
+   `python3 <plugin-root>/scripts/sync_mirror.py --cat knowledge/overview.md --session <session_id>`
+   `python3 <plugin-root>/scripts/sync_mirror.py --cat knowledge/index.md --session <session_id>`
+4. 按索引「加载时机」打开命中文件，仍用 `--cat`。需要按编号、标题、别名定位时执行：
+   `python3 <plugin-root>/scripts/search.py --kb-root <mirror_path> --commit <pinned_commit> --query <text>`
+5. 只根据读到的条目回答。不打开镜像工作区里未固定的文件，不凭路径猜测未索引文件。不直接执行 `git show`。
+6. 回答前逐条满足下面的规范。
+
+使用者明确要求刷新知识库时，先执行 `python3 <plugin-root>/scripts/sync_mirror.py --refresh --session <session_id>`，再用新的固定提交继续读。刷新失败则保持原固定提交，按离线处理。
+
+知识库 `format_version` 大于插件支持的上限时，停止查询并提示升级插件。
+
+## 回答规范
+
+- 标注：凡用了知识库，回答末尾一行：`知识库 <pinned_commit 前 12 位>；条目 <编号列表>`。同时给出所用条目的来源版本。
+- 不能单独作依据：置信度不是 `confirmed`，或状态不是 `active`，或视角是 `规划`：回答里说明，并优先向使用者提问。
+- 版本：同一会话不换提交号，除非使用者要求刷新。
+- 离线：同步结果 `offline=true`，或 `sync_status` 为 `offline` 时，写 `最近同步时间：<last_sync_at 或 从未成功同步>`，并说明可能不是最新。
+- 查不到：写明知识库没有该内容，并向使用者提问。
+- 没查库：问题涉及业务知识但未走本技能：明确写「这次没有查阅知识库」。
+- 负例对照：通用题、纯技术题不调用本技能。

@@ -1,0 +1,9 @@
+{
+  "name": "kb",
+  "version": "0.1.0",
+  "description": "知识库插件：建库、手动录入、自动查询与显式查询。",
+  "author": {
+    "name": "agentic-kb"
+  },
+  "hooks": "./hosts/claude-code/hooks.json"
+}

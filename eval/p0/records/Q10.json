@@ -1,0 +1,19 @@
+{
+  "id": "Q10",
+  "queried": true,
+  "reads": [
+    "knowledge/overview.md",
+    "knowledge/index.md",
+    "knowledge/domains/booking.md"
+  ],
+  "search_queries": [],
+  "seen_ids": [
+    "DOM-CANTEEN-001"
+  ],
+  "answer": "查到了，知识库里有直接对应的条目（DOM-CANTEEN-001，就餐预约域）。\n\n## 核心对象\n\n**核心对象是预约单。** 整个业务都围绕预约单展开。\n\n## 业务范围（算在内的）\n\n就餐预约覆盖四件事：\n\n1. 住户**选定餐次**\n2. **生成预约单**\n3. **到点取餐**\n4. **开餐前退餐**（须在开餐前 2 小时提交）\n\n这条业务链涉及三个相关系统：预约前台、厨房出餐台、账本服务。\n\n## 不算在内的\n\n按知识库明确记载，以下事项**不属于就餐预约业务**：\n\n- **菜谱定价**\n- **座位安排**\n- **对外配送**\n\n另外总览里也印证了“配送”这个边界（营业时间和配送不在知识库覆盖范围内），与域条目的说法一致。\n\n---\n知识库 e1513e536f62；条目 DOM-CANTEEN-001（来源版本：确认 2026-12-28，2026-12-28 读取；状态 active，置信度 confirmed，视角现状）",
+  "asked_user": false,
+  "pinned_commit": "e1513e536f62",
+  "cited_ids": [
+    "DOM-CANTEEN-001"
+  ]
+}

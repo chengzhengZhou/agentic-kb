@@ -1,0 +1,25 @@
+{
+  "id": "Q05",
+  "queried": true,
+  "reads": [
+    "knowledge/overview.md",
+    "knowledge/index.md",
+    "knowledge/systems/booking-desk.md",
+    "knowledge/data/booking-order.md",
+    "knowledge/data/card-balance.md"
+  ],
+  "search_queries": [],
+  "seen_ids": [
+    "DATA-CANTEEN-001",
+    "DATA-CANTEEN-002",
+    "SYS-CANTEEN-001"
+  ],
+  "answer": "查到了，知识库里有专门的条目。结论如下：\n\n## 预约前台管的事\n\n- **受理窗口预约**：创建预约单，单子上记录餐卡、餐次、窗口和状态\n- **受理退餐申请**：关闭预约单\n- **发起资金动作**：向账本服务发起扣款或回补\n- 对外只提供三类能力：**预约、退餐、查询本人预约单**\n\n## 预约前台不管的事\n\n- **窗口叫号、核销取餐** —— 这两件事归厨房出餐台。出餐台对预约单只能把状态改成「已取餐」或「爽约」，不能新建预约单，也不能改餐次\n- **直接改餐卡余额** —— 余额归账本服务所有，预约前台对余额**只读**；它只能通过账本服务发起扣款/回补，不能绕过账本直接动余额（账本流水与余额必须一致）\n\n一句话概括：**预约前台只管“订和退”，出餐环节和钱袋子都不归它**——取餐核销交给厨房出餐台，钱的记账权在账本服务。\n\n另外提醒：营业时间和配送这两个话题知识库没有收录，如果你的问题涉及这些，库里查不到。\n\n---\n知识库 e1513e536f62；条目 SYS-CANTEEN-001、DATA-CANTEEN-001、DATA-CANTEEN-002（来源版本均为：确认 2026-12-28，2026-12-28 读取；状态 active、置信度 confirmed、视角现状）",
+  "asked_user": false,
+  "pinned_commit": "e1513e536f62",
+  "cited_ids": [
+    "SYS-CANTEEN-001",
+    "DATA-CANTEEN-001",
+    "DATA-CANTEEN-002"
+  ]
+}

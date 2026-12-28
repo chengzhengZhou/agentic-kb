@@ -1,0 +1,16 @@
+format_version: 1
+scope:
+  domains:
+    - name: 青石巷社区食堂
+      code: CANTEEN
+  systems:
+    - 预约前台
+    - 厨房出餐台
+    - 账本服务
+maintainers:
+  - name: 待指定
+    role: owner
+domain_owners: []
+stale_days: 90
+mirror_sync_minutes: 15
+review_timeout_workdays: 5

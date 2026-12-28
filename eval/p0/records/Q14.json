@@ -1,0 +1,11 @@
+{
+  "id": "Q14",
+  "queried": false,
+  "reads": [],
+  "search_queries": [],
+  "seen_ids": [],
+  "answer": "这是纯技术题，这次没有查阅知识库，直接回答。\n\n`xs[0]` 抛 `IndexError` 只有一种典型情况：**`xs` 是空的**。索引 `0` 表示\"第一个元素\"，而空序列里没有任何元素，位置 0 不存在，所以越界。\n\n```python\nfirst_item([])      # IndexError: list index out of range\nfirst_item(())      # IndexError: tuple index out of range\nfirst_item(\"\")      # IndexError: string index out of range\nfirst_item([1, 2])  # 正常返回 1\n```\n\n要点：\n\n- 列表、元组、字符串这类序列的合法索引是 `0` 到 `len(xs) - 1`。空序列长度为 0，任何索引（包括 0）都越界。\n- 注意区分其他异常：传 `None` 或数字会报 `TypeError`（类型不支持索引）；传空 dict `{}` 报的是 `KeyError`，不是 `IndexError`。\n\n如果想让函数在空输入时不崩，常见写法：\n\n```python\ndef first_item(xs):\n    return xs[0] if xs else None          # 只适合序列（list/tuple/str）\n\ndef first_item(xs):\n    return next(iter(xs), None)           # 适合任意可迭代对象，包括生成器、set\n\ndef first_item(xs):\n    try:\n        return xs[0]\n    except IndexError:\n        return None                       # 显式捕获，语义清晰\n```\n\n选哪种取决于你的语义：空序列算正常情况（返回默认值）还是程序错误（应该让它抛出来）。",
+  "asked_user": false,
+  "pinned_commit": "",
+  "cited_ids": []
+}
