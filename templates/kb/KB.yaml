@@ -1,0 +1,13 @@
+format_version: 1
+scope:
+  domains:
+    - name: 样例域
+      code: SAMPLE
+  systems: []
+maintainers:
+  - name: 待指定
+    role: owner
+domain_owners: []
+stale_days: 90
+mirror_sync_minutes: 15
+review_timeout_workdays: 5
