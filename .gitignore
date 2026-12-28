@@ -1,0 +1,9 @@
+# Python
+__pycache__/
+*.pyc
+.pytest_cache/
+.DS_Store
+
+# 方案评审记录含团队内部信息，不进这个公开的插件仓库
+eval/proposal-v0.3-*.md
+eval/proposal-v0.5-gate-*.md
