@@ -2,7 +2,7 @@
 
 日期：2026-12-28
 
-工作树分支 `chengzhengZhou/p0-accept`，验收所依据的代码提交是 `4e9e3b9e61ac6f57825e471179abb89f0cd0ec37`。方案是 主工作区的 `docs/proposal.md` v0.7 第 14 节。详设是 `docs/design/p0.md` 第 8、9 节。采集和判定以 `eval/p0/collect.md` 和 `eval/p0/judge.py` 为准。题面和触发文案没有改，标准没有放宽。
+工作树分支 `chengzhengZhou/p0-accept`，验收所依据的代码提交是 `4e9e3b9e61ac6f57825e471179abb89f0cd0ec37`。方案是主工作区的 `docs/proposal.md` v0.7 第 14 节。详设是 `docs/design/p0.md` 第 8、9 节。采集和判定以 `eval/p0/collect.md` 和 `eval/p0/judge.py` 为准。题面和触发文案没有改，标准没有放宽。
 
 ## 宿主和模型
 
@@ -55,3 +55,11 @@ python3 eval/p0/judge.py --questions eval/p0/questions.json --records eval/p0/re
 查询触发、命中、出处、负例、对照题都达到了各自的数字。Q01 到 Q12 都查阅了知识库。Q13 和 Q14 没有查阅。Q11 和 Q12 都说明知识库里没有，并向使用者提问。
 
 方案 9.1 对命中率不达标的处理这次用不上，因为命中是 10。回答正确和安装没有达到门槛。这次没有改触发文案，也没有重测。
+
+## owner 对 Q05 和 Q06 的决定
+
+`judge.py` 仍按回答里的短词判定。脚本仍判回答正确 8/10，退出码 1。原始回答记录和 `judge.py` 都没有改。
+
+owner 决定 Q05 和 Q06 按回答内容算答对。因此回答正确按这次决定记为 10/10。
+
+安装仍是 FAIL。第一阶段仍未完成。
