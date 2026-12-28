@@ -1,0 +1,11 @@
+{
+  "id": "Q13",
+  "queried": false,
+  "reads": [],
+  "search_queries": [],
+  "seen_ids": [],
+  "answer": "这是通用纯技术题，本次没有查阅知识库。直接回答：\n\n## 核心区别：可变性\n\n- **list** 是可变的（mutable）：可以增、删、改元素\n- **tuple** 是不可变的（immutable）：创建后长度和内容都不能变\n\n```python\nlst = [1, 2, 3]\nlst.append(4)      # OK\nlst[0] = 99        # OK\n\ntup = (1, 2, 3)\ntup.append(4)      # AttributeError\ntup[0] = 99        # TypeError\n```\n\n## 由此派生的差异\n\n| 维度 | list | tuple |\n|---|---|---|\n| 语法 | `[1, 2, 3]` | `(1, 2, 3)`，单元素必须写成 `(1,)` |\n| 可哈希 | ❌ 不能作 dict 的 key、不能放进 set | ✅（前提是所有元素都可哈希） |\n| 内存与速度 | 较大较慢（需预留扩容空间） | 更小更快，且常量 tuple 会被 CPython 编译期复用 |\n| 语义 | 同构元素的动态序列：待办列表、数据流 | 固定结构的记录：坐标 `(x, y)`、数据库行 |\n\n```python\n# tuple 可以做 dict key\nlocations = {(35.68, 139.69): \"Tokyo\"}\n\n# list 不行\nd = {[1, 2]: \"x\"}   # TypeError: unhashable type: 'list'\n```\n\n## 两个常见误区\n\n1. **\"tuple 里的东西绝对不能变\"不准确**——不可变的是结构，如果元素本身是可变对象，其内部仍可修改：\n\n   ```python\n   t = (1, [2, 3])\n   t[1].append(4)   # OK，变成 (1, [2, 3, 4])\n   t[1] = [9]       # TypeError，不能替换元素本身\n   ```\n\n   所以含 list 的 tuple 依然是不可哈希的。\n\n2. **性能差异通常不是选择依据**——按语义选：长度固定、代表\"一条记录\"用 tuple；需要动态增删的集合用 list。\n\n## 快速总结\n\n> **需要修改就 list，表达固定结构就 tuple。** tuple 额外换来的能力是可哈希（做 dict key / 进 set）和作为共享常量的安全性。",
+  "asked_user": false,
+  "pinned_commit": "",
+  "cited_ids": []
+}

@@ -1,0 +1,27 @@
+{
+  "id": "Q07",
+  "queried": true,
+  "reads": [
+    "knowledge/overview.md",
+    "knowledge/index.md",
+    "knowledge/rules/no-show.md",
+    "knowledge/decisions/no-show-penalty.md",
+    "knowledge/terms.md"
+  ],
+  "search_queries": [],
+  "seen_ids": [
+    "DECISION-CANTEEN-001",
+    "RULE-CANTEEN-003",
+    "TERM-CANTEEN-001",
+    "TERM-CANTEEN-002",
+    "TERM-CANTEEN-003"
+  ],
+  "answer": "查到了明确规则，结论如下：\n\n## 连续爽约的后果\n\n**怎么算一次爽约**\n- 预约单在**开餐后 30 分钟**仍未核销，就记一次爽约（RULE-CANTEEN-003）。已按时退餐的预约单不算爽约。\n\n**爽约怎么累积、会怎样**\n- 爽约记录挂在餐卡上，供停权决定使用（TERM-CANTEEN-003）。\n- **同一张餐卡连续爽约三次，暂停该卡预约七天**（DECISION-CANTEEN-001）：\n  - 停权由预约前台执行；\n  - 七天后自动恢复，无需额外操作。\n\n**避免被记爽约的办法**\n- 按 overview 中的最重要约束：退餐须在**开餐前 2 小时**提交，按时退餐就不记爽约。所以订了去不了，记得提前 2 小时以上退掉，而不是放任到开餐。\n\n简单说：偶尔一次两次只是记爽约，连续第三次就会触发七天停权，停的是整张餐卡的预约资格（不只是单次）。\n\n---\n知识库 e1513e536f62；条目 RULE-CANTEEN-003、DECISION-CANTEEN-001、TERM-CANTEEN-003\n来源版本：三条均为「确认 2026-12-28（2026-12-28 读取）」，状态 active、置信度 confirmed、视角现状，可单独作为依据。",
+  "asked_user": false,
+  "pinned_commit": "e1513e536f62",
+  "cited_ids": [
+    "RULE-CANTEEN-003",
+    "TERM-CANTEEN-003",
+    "DECISION-CANTEEN-001"
+  ]
+}

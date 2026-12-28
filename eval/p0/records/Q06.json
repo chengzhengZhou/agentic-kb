@@ -1,0 +1,28 @@
+{
+  "id": "Q06",
+  "queried": true,
+  "reads": [
+    "knowledge/overview.md",
+    "knowledge/index.md",
+    "knowledge/data/booking-order.md",
+    "knowledge/systems/kitchen-board.md",
+    "knowledge/systems/booking-desk.md",
+    "knowledge/domains/booking.md"
+  ],
+  "search_queries": [],
+  "seen_ids": [
+    "DATA-CANTEEN-001",
+    "DOM-CANTEEN-001",
+    "SYS-CANTEEN-001",
+    "SYS-CANTEEN-002"
+  ],
+  "answer": "两个问题知识库里都有明确答案：\n\n**1. 预约单是谁写进去的？**\n\n预约单由**预约前台**创建，里面记录餐卡、餐次、窗口和状态（DATA-CANTEEN-001）。预约前台负责受理窗口预约和退餐申请，生成或关闭预约单（SYS-CANTEEN-001）。\n\n**2. 厨房能不能直接改它的状态？**\n\n只能改一部分。厨房出餐台对预约单的写入权限仅限两种状态：\n\n- **已取餐**：按窗口叫号核销预约单；\n- **爽约**：开餐后 30 分钟扫描未取餐记录（SYS-CANTEEN-002）。\n\n除此之外厨房**不能**新建预约单、不能改餐次，也不办理退餐（退餐关闭预约单是预约前台的事），更不碰餐卡余额。另有一条核销约定：只核销有效且未退的预约单，已退的预约单就算叫到号也不出餐。\n\n知识库 e1513e536f62；条目 DATA-CANTEEN-001、SYS-CANTEEN-001、SYS-CANTEEN-002、DOM-CANTEEN-001（均为 active / confirmed / 现状视角，来源版本：确认 2026-12-28）",
+  "asked_user": false,
+  "pinned_commit": "e1513e536f62",
+  "cited_ids": [
+    "DATA-CANTEEN-001",
+    "SYS-CANTEEN-001",
+    "SYS-CANTEEN-002",
+    "DOM-CANTEEN-001"
+  ]
+}

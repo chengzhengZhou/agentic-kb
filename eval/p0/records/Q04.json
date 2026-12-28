@@ -1,0 +1,25 @@
+{
+  "id": "Q04",
+  "queried": true,
+  "reads": [
+    "knowledge/overview.md",
+    "knowledge/index.md",
+    "knowledge/flows/pickup.md",
+    "knowledge/constraints/pickup-mismatch.md",
+    "knowledge/systems/kitchen-board.md"
+  ],
+  "search_queries": [],
+  "seen_ids": [
+    "CONSTRAINT-CANTEEN-001",
+    "FLOW-CANTEEN-001",
+    "SYS-CANTEEN-002"
+  ],
+  "answer": "查了知识库，取餐流程如下（条目 FLOW-CANTEEN-001，状态 active、置信度 confirmed、视角现状）：\n\n1. **订餐时**：在预约前台用有效餐卡提交窗口预约，前台生成预约单，并由账本服务扣减餐费。\n2. **取餐时**：开餐后，住户**到对应窗口**，由厨房出餐台**按叫号核销**预约单。\n3. **核销成功才算取餐完成**，即可把饭拿走。\n\n几点补充：\n\n- **别找扫码取餐**：手册里写的是\"到窗后扫码取餐\"，但线上现状仍是**窗口叫号**——手册与实现不一致（条目 CONSTRAINT-CANTEEN-001，该条状态为 disputed，指手册与现状冲突这件事本身；叫号做法由上面的流程条目和出餐台职责条目独立支撑）。\n- **核销条件**：出餐台只认**有效且未退**的预约单；已退的预约单即使叫到号也不出餐（条目 SYS-CANTEEN-002）。\n- 出餐台**不接受新预约、不办退餐、不改余额**，这些分别归预约前台和账本服务管；另外它在开餐后 30 分钟扫描未取餐记录，所以建议开餐后及时到窗口等叫号。\n\n知识库 e1513e536f62；条目 FLOW-CANTEEN-001、SYS-CANTEEN-002、CONSTRAINT-CANTEEN-001（来源版本均为：确认 2026-12-28，2026-12-28 读取）",
+  "asked_user": false,
+  "pinned_commit": "e1513e536f62",
+  "cited_ids": [
+    "FLOW-CANTEEN-001",
+    "CONSTRAINT-CANTEEN-001",
+    "SYS-CANTEEN-002"
+  ]
+}

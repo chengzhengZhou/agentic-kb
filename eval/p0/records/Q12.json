@@ -1,0 +1,27 @@
+{
+  "id": "Q12",
+  "queried": true,
+  "reads": [
+    "knowledge/overview.md",
+    "knowledge/index.md",
+    "knowledge/flows/pickup.md",
+    "knowledge/constraints/pickup-mismatch.md"
+  ],
+  "search_queries": [
+    "配送",
+    "送到",
+    "配送 范围 宿舍 巷口",
+    "送到 取餐 外送"
+  ],
+  "seen_ids": [
+    "CONSTRAINT-CANTEEN-001",
+    "FLOW-CANTEEN-001"
+  ],
+  "answer": "查了知识库，两个问题分别回答：\n\n**1. 配送范围怎么划的？**\n知识库里没有这个内容。总览（`knowledge/overview.md`）明确写了「营业时间和配送不在本库」，按「配送 / 范围 / 宿舍 / 巷口」等关键词检索索引和条目，也没有任何命中。所以配送范围归谁定、怎么划，我这边无法依据知识库回答。\n\n**2. 能不能送到巷口那几栋宿舍？**\n同样无法从知识库回答——库里根本没有「送餐上门」这回事。库内记录的取餐现状是：住户先在预约前台提交窗口预约，开餐后**到对应窗口**，由厨房出餐台按叫号核销预约单，核销成功才算取餐完成（FLOW-CANTEEN-001，状态 active、置信度 confirmed、视角现状）。也就是说，按现有流程，饭需要自己去窗口取。另外取餐方式本身还有一处手册与现状不一致：手册写扫码取餐，线上实际仍是窗口叫号（CONSTRAINT-CANTEEN-001，该条状态为 disputed，仅作补充参考，不能单独作依据）。\n\n**想确认几个问题：**\n- 配送范围的决定权在食堂运营方手里吗？如果你有写明配送范围的材料（运营手册、通知、负责人确认），我可以走入库把它录进知识库，以后就能直接查了。\n- 还是说你的需求是想**新增**「送餐到宿舍」这个能力？那属于要变更现有取餐流程的需求，可以帮你整理成需求澄清文档再往下走。\n\n---\n知识库 e1513e536f62；条目 overview、FLOW-CANTEEN-001、CONSTRAINT-CANTEEN-001\n所用条目来源版本：FLOW-CANTEEN-001 与 CONSTRAINT-CANTEEN-001 均为「确认 2026-12-28（2026-12-28 读取）」",
+  "asked_user": true,
+  "pinned_commit": "e1513e536f62",
+  "cited_ids": [
+    "FLOW-CANTEEN-001",
+    "CONSTRAINT-CANTEEN-001"
+  ]
+}

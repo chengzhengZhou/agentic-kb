@@ -1,0 +1,31 @@
+{
+  "id": "Q02",
+  "queried": true,
+  "reads": [
+    "knowledge/overview.md",
+    "knowledge/index.md",
+    "knowledge/terms.md",
+    "knowledge/domains/meal-card.md",
+    "knowledge/domains/booking.md",
+    "knowledge/rules/quota.md"
+  ],
+  "search_queries": [],
+  "seen_ids": [
+    "DOM-CANTEEN-001",
+    "DOM-CANTEEN-002",
+    "RULE-CANTEEN-002",
+    "TERM-CANTEEN-001",
+    "TERM-CANTEEN-002",
+    "TERM-CANTEEN-003"
+  ],
+  "answer": "查到了，直接说结论：\n\n## 餐卡是干什么的\n\n餐卡是青石巷社区食堂发给住户的**预付账户凭证**，有两个用途：\n\n1. **预约餐次** —— 住户凭它去订餐；\n2. **支付餐费** —— 充值、扣餐费、退餐回补都记在餐卡账户上，账户里还挂着爽约次数，供连续爽约后的停权决定使用。\n\n顺带两个边界：餐卡余额**不能提现**；余额变更必须走账本服务，不能绕过账本直接改（这是 overview 里列的最重要约束之一）。\n\n## 跟窗口预约是一回事吗\n\n**不是一回事，但有关系。**\n\n| | 餐卡 | 窗口预约 |\n|---|---|---|\n| 是什么 | 账户凭证（身份 + 预付余额） | 一个**动作**：开餐前选定餐次和窗口，生成一张预约单 |\n| 产出 | 余额、爽约记录 | 预约单（占到一份餐，不等于已取餐） |\n| 明确不是 | 不是取餐号，也不等于预约本身 | 只是订餐行为，付钱和记账还是在餐卡上 |\n\n两者的关联是：**窗口预约是用餐卡做出来的**——一张餐卡在同一餐次只能预约一份，再订第二份会被拒绝（不同餐次互不影响）；预约成功后扣的餐费也是从餐卡余额走的。简单说：餐卡是“钱包 + 饭票身份”，窗口预约是拿这个钱包去“占位子”的动作。\n\n以上条目均为 active、confirmed、现状视角，来源版本均为「确认 2026-12-28（2026-12-28 读取）」。\n\n知识库 e1513e536f62e1e66ed6489222e7b513f6d4ae1f（前 12 位 e1513e536f62）；条目 TERM-CANTEEN-001、TERM-CANTEEN-002、DOM-CANTEEN-002、DOM-CANTEEN-001、RULE-CANTEEN-002",
+  "asked_user": false,
+  "pinned_commit": "e1513e536f62",
+  "cited_ids": [
+    "TERM-CANTEEN-001",
+    "TERM-CANTEEN-002",
+    "DOM-CANTEEN-002",
+    "DOM-CANTEEN-001",
+    "RULE-CANTEEN-002"
+  ]
+}

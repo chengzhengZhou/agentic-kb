@@ -1,0 +1,28 @@
+{
+  "id": "Q01",
+  "queried": true,
+  "reads": [
+    "knowledge/overview.md",
+    "knowledge/index.md",
+    "knowledge/rules/cancel.md",
+    "knowledge/flows/refund.md",
+    "knowledge/domains/booking.md"
+  ],
+  "search_queries": [
+    "午餐 中午 开餐时间 几点"
+  ],
+  "seen_ids": [
+    "DOM-CANTEEN-001",
+    "FLOW-CANTEEN-002",
+    "RULE-CANTEEN-001",
+    "RULE-CANTEEN-004"
+  ],
+  "answer": "查了知识库，结论如下：\n\n**最晚可退时间 = 该餐次开餐前 2 小时**（RULE-CANTEEN-001）。晚于这个时限的退餐申请一律拒绝，预约单保持有效——也就是说过了点就退不掉了，那份餐会一直在。\n\n按你中午那份算：**午餐开餐时间往前推 2 小时**。比如午餐 11:30 开餐，最晚 9:30 前要提交。\n\n不过知识库里没有营业时间，我拿不到你们食堂午餐具体几点开餐——你那边午餐是几点开餐？告诉我我可以帮你算出准确的截止时刻。\n\n两点补充：\n\n- 运营那边已决定把退餐时限改成**开餐前 4 小时**，但目前尚未上线，现行仍按 2 小时执行（RULE-CANTEEN-004，规划视角，仅作提醒，别按 4 小时倒推）。如果快到点了建议尽早退，别卡线。\n- 退餐是向预约前台提交；退成后餐费由账本服务退回你的餐卡余额（退回的是余额，不能提现）。\n\n知识库 e1513e536f62；条目 RULE-CANTEEN-001、RULE-CANTEEN-004、FLOW-CANTEEN-002（来源版本均为：确认 2026-12-28，2026-12-28 读取）",
+  "asked_user": true,
+  "pinned_commit": "e1513e536f62",
+  "cited_ids": [
+    "RULE-CANTEEN-001",
+    "RULE-CANTEEN-004",
+    "FLOW-CANTEEN-002"
+  ]
+}

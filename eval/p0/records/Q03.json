@@ -1,0 +1,23 @@
+{
+  "id": "Q03",
+  "queried": true,
+  "reads": [
+    "knowledge/overview.md",
+    "knowledge/index.md",
+    "knowledge/rules/quota.md",
+    "knowledge/terms.md"
+  ],
+  "search_queries": [],
+  "seen_ids": [
+    "RULE-CANTEEN-002",
+    "TERM-CANTEEN-001",
+    "TERM-CANTEEN-002",
+    "TERM-CANTEEN-003"
+  ],
+  "answer": "**不能。** 根据知识库规则 RULE-CANTEEN-002：同一张餐卡在同一个午餐或晚餐餐次里只能预约一份，再订第二份会被拒绝。也就是说，中午（午餐餐次）一张餐卡只能订一份套餐。\n\n不过不同餐次互不影响——你中午订了一份，晚上还可以再订一份。\n\n知识库 e1513e536f62；条目 RULE-CANTEEN-002（来源：note-canteen-handbook §4.2，来源版本：确认 2026-12-28）",
+  "asked_user": false,
+  "pinned_commit": "e1513e536f62",
+  "cited_ids": [
+    "RULE-CANTEEN-002"
+  ]
+}
