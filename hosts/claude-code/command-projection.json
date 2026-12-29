@@ -17,6 +17,10 @@
     "connect": {
       "host": "/kb:connect",
       "file": "commands/connect.md"
+    },
+    "review": {
+      "host": "/kb:review",
+      "file": "commands/review.md"
     }
   }
 }

@@ -12,11 +12,11 @@ claude plugin install kb@agentic-kb
 验收：
 
 - `claude plugin list` 可见 `kb@agentic-kb`
-- `/kb:init`、`/kb:ingest`、`/kb:ask`、`/kb:connect` 可见
+- `/kb:init`、`/kb:ingest`、`/kb:ask`、`/kb:connect`、`/kb:review` 可见
 - 新会话在已连接项目里能看到会话启动提示
 - 本机有未提交的反馈草稿时，提示末尾多一行“本机有未提交的知识库反馈草稿”
 
-飞书通道另需 lark-cli 已安装并登录。
+飞书通道另需 lark-cli 已安装并登录。代码通道需要本机能访问代码仓库，Git 2.10 以上。
 
 升级走宿主的插件更新。本插件不提供 update 入口。知识仓库和 `.kb.yaml` 不保存插件安装路径。
 
