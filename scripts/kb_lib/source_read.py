@@ -166,17 +166,21 @@ def _read_remote(channel: str, location: str, source, kb_root: Path) -> tuple[st
             return _read_sheet(obj_token, source)
         raise ReadError("unsupported_object", f"wiki 节点的对象类型 {obj_type or '未知'} 在 P1 不支持", "改用文档或表格节点")
     if channel == "sheets":
-        _lark(["sheets", "+workbook-info", "--url", location, "--as", "user", "--format", "json"])
         return _read_sheet(location, source)
     raise ReadError("unsupported_object", f"未知通道：{channel}")
 
 
 def _read_sheet(locator: str, source) -> tuple[str, str]:
     scope = source.fields.get("范围", "").strip()
-    args = ["sheets", "+csv-get", "--spreadsheet-token" if not locator.startswith("http") else "--url", locator]
+    locator_flag = "--url" if locator.startswith("http") else "--spreadsheet-token"
     sheet_name, _, cell_range = scope.partition("!")
-    if sheet_name:
-        args += ["--sheet-name", sheet_name]
+    info = _lark(["sheets", "+workbook-info", locator_flag, locator])
+    if not sheet_name:
+        visible = [s for s in info.get("sheets") or [] if isinstance(s, dict) and not s.get("is_hidden")]
+        if not visible:
+            raise ReadError("lark_failed", "表格里没有可见的工作表")
+        sheet_name = str(visible[0]["sheet_name"])
+    args = ["sheets", "+csv-get", locator_flag, locator, "--sheet-name", sheet_name]
     if cell_range:
         args += ["--range", cell_range]
     args += ["--include-row-prefix=false", "--as", "user", "--format", "json"]
@@ -264,6 +268,8 @@ def normalize_csv(text: str) -> str:
         cells = [cell.strip() for cell in line.split(",")]
         if all(cell == "" for cell in cells):
             continue
+        while cells and cells[-1] == "":
+            cells.pop()
         rows.append(",".join(cells))
     return normalize_text("\n".join(rows))
 
