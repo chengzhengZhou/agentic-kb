@@ -1,7 +1,7 @@
 {
   "name": "kb",
-  "version": "0.2.0",
-  "description": "知识库插件：建库、文档入库、自动查询、问答反馈。",
+  "version": "0.3.0",
+  "description": "知识库插件：建库、文档与代码入库、自动查询、问答反馈与审核。",
   "author": {
     "name": "agentic-kb"
   },

@@ -1,0 +1,32 @@
+{
+  "source": "code-sample-svc",
+  "changed": {
+    "type": "RULE",
+    "title_keys": ["申请", "5 天"],
+    "conclusion_keys": ["5 天"],
+    "perspective": "现状",
+    "change_type": "修正"
+  },
+  "removed_from_code": {
+    "title_keys": ["申请", "7 天"]
+  },
+  "unchanged": [
+    {
+      "type": "RULE",
+      "title_keys": ["退订", "2 小时"]
+    },
+    {
+      "type": "RULE",
+      "title_keys": ["上限"]
+    },
+    {
+      "type": "DATA",
+      "title_keys": ["样例申请"]
+    }
+  ],
+  "new_capability": {
+    "type": "SYS",
+    "title_keys": ["对外能力"],
+    "conclusion_keys": ["确认"]
+  }
+}

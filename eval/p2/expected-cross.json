@@ -1,0 +1,31 @@
+{
+  "source": "code-sample-svc",
+  "document_source": "doc-sample-rules",
+  "cases": [
+    {
+      "name": "文档与代码不一致，登记为 disputed",
+      "type": "RULE",
+      "title_keys": ["申请", "7 天"],
+      "status": "disputed",
+      "perspective": "现状",
+      "conclusion_keys": ["5 天"],
+      "sources": ["doc-sample-rules", "code-sample-svc"],
+      "has_conflict_record": true
+    },
+    {
+      "name": "规划已在代码实现，视角改为现状",
+      "type": "RULE",
+      "title_keys": ["取餐码"],
+      "status": "active",
+      "perspective": "现状",
+      "sources": ["doc-sample-rules", "code-sample-svc"]
+    },
+    {
+      "name": "规划已在代码实现，退订时限",
+      "type": "RULE",
+      "title_keys": ["退订"],
+      "perspective": "现状",
+      "sources": ["doc-sample-rules", "code-sample-svc"]
+    }
+  ]
+}
