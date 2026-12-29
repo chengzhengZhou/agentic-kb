@@ -27,20 +27,21 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--work")
     parser.add_argument("--remote")
     parser.add_argument("--json", action="store_true")
+    parser.add_argument("--expected", help="替换默认的预期文件，用于真实来源的修订号与回放不同的情况")
     args = parser.parse_args(argv)
     want_json = args.json or args.command == "all"
 
     if args.command == "ingest":
-        result = _ingest(args.kb_root)
+        result = _ingest(args.kb_root, args.expected)
     elif args.command == "incremental":
-        result = _incremental(args.before, args.after)
+        result = _incremental(args.before, args.after, args.expected)
     elif args.command == "proposal":
-        result = _proposal(args.work, args.remote)
+        result = _proposal(args.work, args.remote, args.expected)
     else:
         result = {
-            "ingest": _ingest(args.kb_root),
-            "incremental": _incremental(args.kb_root, args.after),
-            "proposal": _proposal(args.work, args.remote),
+            "ingest": _ingest(args.kb_root, None),
+            "incremental": _incremental(args.kb_root, args.after, None),
+            "proposal": _proposal(args.work, args.remote, None),
         }
         result["ok"] = all(item["ok"] for item in result.values() if isinstance(item, dict))
     return _finish(want_json, 0 if result.get("ok") else 1, result)
@@ -107,8 +108,8 @@ def _lint(kb_root: Path, mode: str) -> tuple[int, str]:
     return proc.returncode, lines[-1] if lines else ""
 
 
-def _ingest(kb_root: str | None) -> dict:
-    expected_path = HERE / "expected-entries.json"
+def _ingest(kb_root: str | None, expected: str | None = None) -> dict:
+    expected_path = Path(expected) if expected else HERE / "expected-entries.json"
     if not kb_root or not Path(kb_root).is_dir() or not expected_path.is_file():
         return {"ok": False, "reason": "缺少知识库或 expected-entries.json"}
     expected = json.loads(expected_path.read_text(encoding="utf-8"))
@@ -133,8 +134,8 @@ def _source_read_at(kb_root: Path, source: str) -> str:
     return ""
 
 
-def _incremental(before: str | None, after: str | None) -> dict:
-    expected_path = HERE / "incremental.json"
+def _incremental(before: str | None, after: str | None, expected: str | None = None) -> dict:
+    expected_path = Path(expected) if expected else HERE / "incremental.json"
     if not before or not after or not Path(before).is_dir() or not Path(after).is_dir() or not expected_path.is_file():
         return {"ok": False, "reason": "缺少 --before、--after 或 incremental.json"}
     spec = json.loads(expected_path.read_text(encoding="utf-8"))
@@ -171,8 +172,8 @@ def _incremental(before: str | None, after: str | None) -> dict:
     return {"ok": not problems, "change_type": spec["change_type"], "problems": problems}
 
 
-def _proposal(work: str | None, remote: str | None) -> dict:
-    expected_path = HERE / "expected-proposal.json"
+def _proposal(work: str | None, remote: str | None, expected: str | None = None) -> dict:
+    expected_path = Path(expected) if expected else HERE / "expected-proposal.json"
     if not work or not Path(work).is_dir() or not expected_path.is_file():
         return {"ok": False, "reason": "缺少 --work 或 expected-proposal.json"}
     expected = json.loads(expected_path.read_text(encoding="utf-8"))
