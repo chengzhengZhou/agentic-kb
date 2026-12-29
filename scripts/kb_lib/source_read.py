@@ -17,6 +17,10 @@ from .kb_meta import redact_secrets
 
 TEXT_EXTENSIONS = {".md", ".txt", ".csv", ".json"}
 ACCESS_ERROR_CODES = {"131006", "131012", "131013", "131014"}
+ACCESS_FIXES = {
+    "requires_access": "请文档所有者开通阅读权限，不切换身份重试",
+    "missing_scope": "本机登录身份缺少所需授权范围，请使用者执行 lark-cli auth login 补授权限后重试",
+}
 LARK_TIMEOUT_SECONDS = 120
 WIKI_UNSUPPORTED = {"bitable", "mindnote", "slides", "file"}
 
@@ -242,8 +246,10 @@ def _lark(args: list[str]) -> dict:
     error = data.get("error") if isinstance(data.get("error"), dict) else {}
     code = str(error.get("code") or "")
     subtype = str(error.get("subtype") or "")
+    detail = redact_secrets((str(error.get("message") or "") or proc.stderr.strip() or "没有访问权限")[:200])
     if code in ACCESS_ERROR_CODES or subtype in {"missing_scope", "access_denied", "permission_denied"} or error.get("type") == "authorization":
-        raise ReadError("requires_access", redact_secrets(str(error.get("message") or "没有访问权限")[:200]), "请文档所有者开通阅读权限，不切换身份重试")
+        kind = "missing_scope" if "scope" in detail.lower() else "requires_access"
+        raise ReadError("requires_access", detail, ACCESS_FIXES[kind])
     raise ReadError("lark_failed", redact_secrets(str(error.get("message") or proc.stderr.strip() or "lark-cli 失败")[:200]))
 
 
