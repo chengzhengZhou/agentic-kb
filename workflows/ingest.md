@@ -18,7 +18,7 @@
 |---|---|---|
 | 手动输入 | 新增一条知识、更正已有条目、确认待定条目 | |
 | 本地文件 | `.md` `.txt` `.csv` `.json` | 其它类型说明需要先转成文本，退出 |
-| 飞书 | docx 文档、wiki 节点（文档或表格）、sheets 表格、妙记 | wiki 节点后面是其它对象时说明不支持，退出 |
+| 飞书 | docx 文档、wiki 节点（文档或表格）、sheets 表格 | wiki 节点后面是其它对象时说明不支持，退出。妙记暂不接入，说明后退出 |
 | 代码 | P2 再做。说明后退出 | |
 | 问答反馈 | 走技能 `kb-feedback`，不从本入口录入 | |
 
@@ -76,7 +76,7 @@ KB_SOURCE_PATH=<文件绝对路径> python3 <plugin-root>/scripts/source_read.py
 
 ## 飞书
 
-四类来源都由脚本调用 lark-cli 读取，一律以用户身份。不依赖宿主里安装的飞书技能。
+三类来源都由脚本调用 lark-cli 读取，一律以用户身份。不依赖宿主里安装的飞书技能。妙记暂不接入。
 
 ### 登记来源
 
@@ -85,7 +85,6 @@ KB_SOURCE_PATH=<文件绝对路径> python3 <plugin-root>/scripts/source_read.py
 | docx | `文档` | 文档链接 | |
 | wiki | `文档` | 知识库节点链接 | 读取后补 `对象：<obj_type> <obj_token>` |
 | sheets | `表格` | 表格链接 | 需要限定范围时加 `范围：<工作表名>!<A1 范围>`，只写工作表名时读整表 |
-| 妙记 | `妙记` | 妙记链接 | |
 
 `可用性` 先写 `available`。读取失败时按下面的规则改写。
 
@@ -97,7 +96,7 @@ python3 <plugin-root>/scripts/source_read.py --kb-root <工作副本> --source <
 
 读取成功后：
 
-1. 从 `text_path` 读正文。`lines` 超过 300 时先列出标题行，和用户确认本轮涉及哪些章节。妙记不问。
+1. 从 `text_path` 读正文。`lines` 超过 300 时先列出标题行，和用户确认本轮涉及哪些章节。
 2. 按文档类型抽取：
 
 | 文档类型 | 抽什么 | 视角 |
@@ -106,7 +105,6 @@ python3 <plugin-root>/scripts/source_read.py --kb-root <工作副本> --source <
 | 流程文档 | 流程 | 按文档性质 |
 | 技术方案 | 决策、系统变更 | 按文档性质 |
 | 表格 | 按列结构映射为术语、规则或数据条目 | 按表格性质 |
-| 妙记 | 决策，置信度 `inferred` | 按会议内容 |
 
 3. 增量比对。`changed` 为 `true` 且有 `diff_path` 时，读差异文件，只对差异涉及的章节重新抽取；用 `search.py` 找到受影响的旧条目，按变化类型归类。同一来源的其余条目只把 `最近验证` 改为 `read_at`，归为“强化”。`changed` 为 `null` 时全量抽取并比对。
 4. 写入后把来源的 `版本` 改为 `version`，`最近读取` 改为 `read_at`。条目的 `来源版本` 写 `<version>（<read_at> 读取）`。
@@ -121,9 +119,9 @@ python3 <plugin-root>/scripts/source_read.py --kb-root <工作副本> --source <
 | `lark_missing` | 来源的 `可用性` 改为 `requires-access`。说明需要安装并登录 lark-cli |
 | `requires_access` | 来源的 `可用性` 改为 `requires-access`。说明没有权限，提示找文档所有者开通。不重试，不切换身份 |
 | `lark_failed` `unsupported_object` | 报告 `detail`，停止该来源 |
+| `deferred_channel` | 妙记暂不接入。说明后停止该来源，建议改用会议纪要文档 |
 
 ### 限制
 
 - 飞书内容只取结论，不把正文拷进知识仓库。
 - 流程图只存在于图片里时，相关条目置信度记 `inferred`，并写明原因。
-- 妙记的 AI 总结是二手转述，只当线索。其中的决策登记为 `DECISION` 条目，置信度 `inferred`。不请求逐字稿，不把逐字稿写进任何文件。

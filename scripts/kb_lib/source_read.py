@@ -74,6 +74,8 @@ def channel_of(source) -> str:
 def read_source(kb_root: Path, source_id: str, fixture_dir: Path | None = None, today: date | None = None) -> dict:
     source = find_source(kb_root, source_id)
     channel = channel_of(source)
+    if channel == "minutes":
+        raise ReadError("deferred_channel", "妙记通道暂未接入", "会议结论请用会议纪要文档入库")
     location = source.fields.get("获取位置", "").strip()
 
     if fixture_dir is not None:
@@ -166,18 +168,6 @@ def _read_remote(channel: str, location: str, source, kb_root: Path) -> tuple[st
     if channel == "sheets":
         _lark(["sheets", "+workbook-info", "--url", location, "--as", "user", "--format", "json"])
         return _read_sheet(location, source)
-    if channel == "minutes":
-        token = location.rstrip("/").rsplit("/", 1)[-1]
-        data = _lark(
-            [
-                "minutes", "+detail", "--minute-tokens", token,
-                "--summary", "--todo", "--chapter", "--keyword", "--as", "user", "--format", "json",
-            ]
-        )
-        minutes = data.get("minutes") or []
-        if not minutes:
-            raise ReadError("lark_failed", "妙记没有返回内容")
-        return _version_and_text(normalize_minutes(minutes[0]))
     raise ReadError("unsupported_object", f"未知通道：{channel}")
 
 
@@ -276,26 +266,6 @@ def normalize_csv(text: str) -> str:
             continue
         rows.append(",".join(cells))
     return normalize_text("\n".join(rows))
-
-
-def normalize_minutes(minute: dict) -> str:
-    artifacts = minute.get("artifacts") if isinstance(minute.get("artifacts"), dict) else {}
-    parts = [f"title: {minute.get('title', '')}", f"summary: {artifacts.get('summary', '')}"]
-    for key in ("todos", "chapters", "keywords"):
-        items = artifacts.get(key)
-        parts.append(f"{key}:")
-        if isinstance(items, list):
-            for item in items:
-                parts.append(f"- {_plain(item)}")
-    return normalize_text("\n".join(parts))
-
-
-def _plain(value) -> str:
-    if isinstance(value, str):
-        return value
-    if isinstance(value, dict):
-        return json.dumps(value, ensure_ascii=False, sort_keys=True)
-    return str(value)
 
 
 __all__ = ["ReadError", "SourceNotFound", "read_source", "snapshot_dir", "channel_of", "normalize_text"]

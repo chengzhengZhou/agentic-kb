@@ -118,21 +118,6 @@
           "confidence": "confirmed"
         }
       ]
-    },
-    "minute-sample-decisions": {
-      "entries": [
-        {
-          "type": "DECISION",
-          "title_keys": [
-            "退订"
-          ],
-          "conclusion_keys": [
-            "线上自助办理"
-          ],
-          "perspective": "规划",
-          "confidence": "inferred"
-        }
-      ]
     }
   }
 }

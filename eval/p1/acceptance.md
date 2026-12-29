@@ -6,7 +6,7 @@
 
 | 路径 | 内容 |
 |---|---|
-| `sources/` | 五个预置来源的回放数据：`file-terms` 本地术语表、`doc-sample-rules` 需求文档、`wiki-sample-design` 技术方案、`sheet-sample-mapping` 映射表、`minute-sample-decisions` 妙记 |
+| `sources/` | 四个预置来源的回放数据：`file-terms` 本地术语表、`doc-sample-rules` 需求文档、`wiki-sample-design` 技术方案、`sheet-sample-mapping` 映射表 |
 | `sources-v2/` | `doc-sample-rules` 改了申请时限、修订号加一之后的回放数据 |
 | `expected-entries.json` | 每个来源应产出的条目 |
 | `incremental.json` | 增量验收的预期 |
@@ -16,10 +16,10 @@
 
 ## 步骤
 
-### 一、五类来源入库
+### 一、四类来源入库
 
 1. 用 `init` 建库，领域 `SAMPLE`。提交到主干。
-2. 在 `sources/source-index.md` 登记五个来源，编号与回放数据同名：
+2. 在 `sources/source-index.md` 登记四个来源，编号与回放数据同名：
 
 | 来源编号 | 类型 | 获取位置 |
 |---|---|---|
@@ -27,10 +27,9 @@
 | `doc-sample-rules` | `文档` | docx 链接 |
 | `wiki-sample-design` | `文档` | wiki 节点链接 |
 | `sheet-sample-mapping` | `表格` | 表格链接 |
-| `minute-sample-decisions` | `妙记` | 妙记链接 |
 
-3. 有飞书时：把回放数据里的正文分别建成 docx、wiki 文档节点、表格和妙记，链接填进来源索引；本地术语表另存为 `.md`。没有飞书时：来源索引的获取位置填 `https://example.com/...` 形式的占位链接，读取时加 `--fixture-dir eval/p1/sources`。
-4. 对五个来源各跑一次 `ingest`。
+3. 有飞书时：把回放数据里的正文分别建成 docx、wiki 文档节点、表格，链接填进来源索引；本地术语表另存为 `.md`。没有飞书时：来源索引的获取位置填 `https://example.com/...` 形式的占位链接，读取时加 `--fixture-dir eval/p1/sources`。
+4. 对四个来源各跑一次 `ingest`。
 5. 判定：
 
 ```text
@@ -80,7 +79,7 @@ python3 eval/p1/judge.py all --kb-root <第一步的知识仓库> --after <当�
 | 日期 | 待填 |
 | 宿主与模型 | 待填 |
 | 代码提交 | 待填 |
-| 五类来源入库 | 待填：PASS 或 FAIL，附 `judge.py ingest` 输出 |
+| 四类来源入库 | 待填：PASS 或 FAIL，附 `judge.py ingest` 输出 |
 | 增量比对 | 待填 |
 | 问答反馈 | 待填 |
 | 结论 | 待填 |
