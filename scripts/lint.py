@@ -10,7 +10,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
-from kb_lib.cli import EXIT_FAIL, EXIT_OK, EXIT_RESERVED, EXIT_USAGE, bootstrap, usage  # noqa: E402
+from kb_lib.cli import EXIT_FAIL, EXIT_OK, EXIT_USAGE, bootstrap, usage  # noqa: E402
 from kb_lib.kb_meta import MetaError  # noqa: E402
 from kb_lib.lint_kb import run_kb_lint  # noqa: E402
 from kb_lib.lint_proposal import run_proposal_lint  # noqa: E402
@@ -31,11 +31,6 @@ def main(argv: list[str] | None = None) -> int:
     if not kb_root.is_dir():
         usage("根目录不存在")
 
-    if args.mode == "proposal":
-        sys.stderr.write("proposal mode is reserved for P1\n")
-        run_proposal_lint(kb_root)
-        return EXIT_RESERVED
-
     today = None
     if args.today:
         try:
@@ -46,7 +41,10 @@ def main(argv: list[str] | None = None) -> int:
         usage("--stale-days 须 >= 1")
 
     try:
-        findings, fail_count = run_kb_lint(kb_root, stale_days=args.stale_days, today=today)
+        if args.mode == "proposal":
+            findings, fail_count = run_proposal_lint(kb_root)
+        else:
+            findings, fail_count = run_kb_lint(kb_root, stale_days=args.stale_days, today=today)
     except MetaError as exc:
         usage(f"KB.yaml 无法解析：{exc}")
         return EXIT_USAGE

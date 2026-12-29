@@ -17,6 +17,10 @@ SOURCE_VERSION_RE = re.compile(
     r"^(commit [0-9a-fA-F]+|revision \d+|sha256 [0-9a-fA-F]+|确认 \d{4}-\d{2}-\d{2})"
     r"（\d{4}-\d{2}-\d{2} 读取）$"
 )
+# Version without the read-date suffix, used by sources/source-index.md.
+SOURCE_VERSION_BASE_RE = re.compile(
+    r"^(commit [0-9a-fA-F]+|revision \d+|sha256 [0-9a-fA-F]{64})$"
+)
 
 STATUSES = {
     "active",

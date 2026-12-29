@@ -9,6 +9,8 @@ import re
 import shlex
 import subprocess
 import sys
+import time
+from datetime import datetime, timezone
 from pathlib import Path
 
 SESSION_ID_RE = re.compile(r"^[A-Za-z0-9._-]+$")
@@ -193,6 +195,39 @@ def per_turn_enabled(root: Path) -> bool:
     return isinstance(data, dict) and data.get("per_turn_hint") is True
 
 
+DRAFT_TTL_SECONDS = 30 * 24 * 60 * 60
+
+
+def has_draft_reminder() -> bool:
+    """Unexpired feedback drafts exist and reminders were not turned off (P1 design 4.5)."""
+    home = kb_home()
+    config = home / "config.json"
+    try:
+        data = json.loads(config.read_text(encoding="utf-8"))
+        if isinstance(data, dict) and data.get("feedback_reminders") is False:
+            return False
+    except (OSError, json.JSONDecodeError):
+        pass
+    folder = home / "drafts"
+    if not folder.is_dir():
+        return False
+    now = time.time()
+    for path in folder.glob("d-*.json"):
+        try:
+            created_text = str(json.loads(path.read_text(encoding="utf-8")).get("created_at", ""))
+            if created_text.endswith("Z"):
+                created_text = created_text[:-1] + "+00:00"
+            created = datetime.fromisoformat(created_text).timestamp()
+        except (OSError, ValueError, json.JSONDecodeError, TypeError):
+            try:
+                created = path.stat().st_mtime
+            except OSError:
+                continue
+        if now - created < DRAFT_TTL_SECONDS:
+            return True
+    return False
+
+
 def handle_session_start(payload: dict, root: Path) -> None:
     persist_plugin_root(root)
     ok, failure = run_preflight(root)
@@ -213,6 +248,8 @@ def handle_session_start(payload: dict, root: Path) -> None:
     connected = is_connected(cwd)
     if connected:
         lines.append(read_hint(root))
+        if has_draft_reminder():
+            lines.append("本机有未提交的知识库反馈草稿。")
     if session_id:
         lines.append(f"kb_session_id: {session_id}")
     elif not connected:

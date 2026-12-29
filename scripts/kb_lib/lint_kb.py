@@ -2,7 +2,6 @@
 
 from __future__ import annotations
 
-import re
 from dataclasses import dataclass
 from datetime import date, datetime, timedelta
 from pathlib import Path
@@ -17,6 +16,7 @@ from .entries import (
     REQUIRED_ENTRY_FIELDS,
     REQUIRED_SOURCE_FIELDS,
     SOURCE_TYPES,
+    SOURCE_VERSION_BASE_RE,
     SOURCE_VERSION_RE,
     STATUSES,
     extract_links,
@@ -32,16 +32,8 @@ from .entries import (
 )
 from .ids import expected_prefix, parse_id
 from .kb_meta import MetaError, domain_codes, load_kb_yaml
+from .secrets import line_kinds
 from .yaml_lite import YamlError
-
-PATH_RE = re.compile(r'(^|[\s"\'(])(/Users/|/home/|/root/|[A-Za-z]:\\|file://)', re.IGNORECASE)
-CRED_ASSIGN_RE = re.compile(
-    r"(api[_-]?key|secret|password|passwd|token)\s*[:=]\s*\S+", re.IGNORECASE
-)
-CRED_KEY_RE = re.compile(r"-----BEGIN [A-Z ]*PRIVATE KEY-----", re.IGNORECASE)
-CRED_TOKEN_RE = re.compile(r"\b(ghp_|xox[baprs]-|AKIA)[A-Za-z0-9]", re.IGNORECASE)
-CRED_URL_RE = re.compile(r"https?://[^/\s]+:[^/\s]+@", re.IGNORECASE)
-CRED_QUERY_RE = re.compile(r"(access_token=|token=|password=|secret=)", re.IGNORECASE)
 
 
 @dataclass
@@ -54,6 +46,13 @@ class Finding:
 
     def render(self) -> str:
         return f"{self.level} {self.code} {self.path}:{self.line} {self.message}"
+
+
+KIND_TO_CODE = {
+    "cred": ("secret_cred", "含疑似凭据"),
+    "cred-url": ("secret_url", "含带凭据的链接"),
+    "path": ("secret_path", "含本机绝对路径"),
+}
 
 
 def run_kb_lint(
@@ -361,6 +360,38 @@ def _collect_sources(kb_root: Path, findings: list[Finding]) -> dict[str, object
                         f"来源 {source.source_id} 缺少或非法字段 {name}",
                     )
                 )
+        version = source.fields.get("版本", "").strip()
+        if version and not SOURCE_VERSION_BASE_RE.fullmatch(version):
+            findings.append(
+                Finding(
+                    "FAIL",
+                    "source_field",
+                    source.path,
+                    source.field_lines.get("版本", source.line),
+                    f"来源 {source.source_id} 缺少或非法字段 版本",
+                )
+            )
+        read_at = source.fields.get("最近读取", "").strip()
+        if read_at and not DATE_RE.fullmatch(read_at):
+            findings.append(
+                Finding(
+                    "FAIL",
+                    "source_field",
+                    source.path,
+                    source.field_lines.get("最近读取", source.line),
+                    f"来源 {source.source_id} 缺少或非法字段 最近读取",
+                )
+            )
+        if source.fields.get("获取位置", "").strip() == "对话确认" and (version or read_at):
+            findings.append(
+                Finding(
+                    "FAIL",
+                    "source_field",
+                    source.path,
+                    source.line,
+                    f"来源 {source.source_id} 缺少或非法字段 版本",
+                )
+            )
     return by_id
 
 
@@ -487,6 +518,9 @@ def _scan_files(kb_root: Path) -> list[Path]:
     changelog_dir = kb_root / "changelog"
     if changelog_dir.is_dir():
         files.extend(sorted(p for p in changelog_dir.rglob("*") if p.is_file() and p.name != ".gitkeep"))
+    proposals = kb_root / "proposals"
+    if proposals.is_dir():
+        files.extend(sorted(p for p in proposals.glob("*.md") if p.is_file()))
     return files
 
 
@@ -498,14 +532,9 @@ def _check_secrets(kb_root: Path, findings: list[Finding]) -> None:
         except UnicodeDecodeError:
             continue
         for lineno, line in enumerate(text.splitlines(), 1):
-            if PATH_RE.search(line):
-                findings.append(Finding("FAIL", "secret_path", rel, lineno, "含本机绝对路径"))
-            if CRED_ASSIGN_RE.search(line) or CRED_KEY_RE.search(line) or CRED_TOKEN_RE.search(line):
-                findings.append(Finding("FAIL", "secret_cred", rel, lineno, "含疑似凭据"))
-            if CRED_URL_RE.search(line) or (
-                ("?" in line or "&" in line) and CRED_QUERY_RE.search(line)
-            ):
-                findings.append(Finding("FAIL", "secret_url", rel, lineno, "含带凭据的链接"))
+            for kind in line_kinds(line):
+                code, message = KIND_TO_CODE[kind]
+                findings.append(Finding("FAIL", code, rel, lineno, message))
 
 
 def _check_stale(entries, findings: list[Finding], stale_days: int, today: date) -> None:
