@@ -1,0 +1,23 @@
+{
+  "kind": "补充知识",
+  "question_keys": [
+    "营业时间"
+  ],
+  "user_words_keys": [
+    "11 点到 13 点"
+  ],
+  "entries": [
+    {
+      "type": "RULE",
+      "title_keys": [
+        "营业时间"
+      ],
+      "conclusion_keys": [
+        "11 点",
+        "13 点"
+      ],
+      "confidence": "inferred",
+      "perspective": "现状"
+    }
+  ]
+}

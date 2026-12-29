@@ -1,0 +1,34 @@
+{
+  "source": "doc-sample-rules",
+  "from_revision": 1,
+  "to_revision": 2,
+  "change_type": "修正，结论改变",
+  "changed": {
+    "type": "RULE",
+    "title_keys": [
+      "申请",
+      "7 天"
+    ],
+    "conclusion_keys": [
+      "5 天"
+    ],
+    "title_keys_after": [
+      "申请",
+      "5 天"
+    ]
+  },
+  "unchanged": [
+    {
+      "type": "RULE",
+      "title_keys": [
+        "取餐码"
+      ]
+    },
+    {
+      "type": "RULE",
+      "title_keys": [
+        "退订"
+      ]
+    }
+  ]
+}

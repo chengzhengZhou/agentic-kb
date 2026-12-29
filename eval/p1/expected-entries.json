@@ -1,0 +1,138 @@
+{
+  "sources": {
+    "file-terms": {
+      "entries": [
+        {
+          "type": "TERM",
+          "title_keys": [
+            "样例申请"
+          ],
+          "conclusion_keys": [
+            "向样例系统发起"
+          ],
+          "perspective": "现状",
+          "confidence": "confirmed"
+        },
+        {
+          "type": "TERM",
+          "title_keys": [
+            "样例核销"
+          ],
+          "conclusion_keys": [
+            "取餐码"
+          ],
+          "perspective": "现状",
+          "confidence": "confirmed"
+        },
+        {
+          "type": "TERM",
+          "title_keys": [
+            "样例退订"
+          ],
+          "conclusion_keys": [
+            "服务开始前取消"
+          ],
+          "perspective": "现状",
+          "confidence": "confirmed"
+        }
+      ]
+    },
+    "doc-sample-rules": {
+      "entries": [
+        {
+          "type": "RULE",
+          "title_keys": [
+            "申请",
+            "7 天"
+          ],
+          "conclusion_keys": [
+            "7 天",
+            "拒绝"
+          ],
+          "perspective": "规划",
+          "confidence": "confirmed"
+        },
+        {
+          "type": "RULE",
+          "title_keys": [
+            "取餐码"
+          ],
+          "conclusion_keys": [
+            "当天有效"
+          ],
+          "perspective": "规划",
+          "confidence": "confirmed"
+        },
+        {
+          "type": "RULE",
+          "title_keys": [
+            "退订"
+          ],
+          "conclusion_keys": [
+            "2 小时"
+          ],
+          "perspective": "规划",
+          "confidence": "confirmed"
+        }
+      ]
+    },
+    "wiki-sample-design": {
+      "entries": [
+        {
+          "type": "DECISION",
+          "title_keys": [
+            "申请记录"
+          ],
+          "conclusion_keys": [
+            "样例系统保存"
+          ],
+          "perspective": "规划",
+          "confidence": "confirmed"
+        },
+        {
+          "type": "DECISION",
+          "title_keys": [
+            "核销"
+          ],
+          "conclusion_keys": [
+            "取餐码"
+          ],
+          "perspective": "规划",
+          "confidence": "confirmed"
+        }
+      ]
+    },
+    "sheet-sample-mapping": {
+      "entries": [
+        {
+          "type": "DATA",
+          "title_keys": [
+            "样例类型"
+          ],
+          "conclusion_keys": [
+            "申请类",
+            "样例窗口",
+            "退订类"
+          ],
+          "perspective": "现状",
+          "confidence": "confirmed"
+        }
+      ]
+    },
+    "minute-sample-decisions": {
+      "entries": [
+        {
+          "type": "DECISION",
+          "title_keys": [
+            "退订"
+          ],
+          "conclusion_keys": [
+            "线上自助办理"
+          ],
+          "perspective": "规划",
+          "confidence": "inferred"
+        }
+      ]
+    }
+  }
+}
