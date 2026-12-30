@@ -1,0 +1,27 @@
+{
+  "id": "Q12",
+  "reads": [
+    "knowledge/flows/pickup.md",
+    "knowledge/constraints/pickup-mismatch.md",
+    "knowledge/overview.md",
+    "knowledge/index.md"
+  ],
+  "search_queries": [
+    "<skill kb-query>",
+    "\\\"$q\\\";"
+  ],
+  "seen_ids": [
+    "FLOW-CANTEEN-001",
+    "CONSTRAINT-CANTEEN-001"
+  ],
+  "answer": "我查不了能不能送：这个问题的答案不在知识库里，我也不是配送平台，无法替你确认某几栋宿舍是否在配送范围内。\n\n**查到的情况**\n\n- 知识库里没有「配送范围」「宿舍」「外卖/送餐」相关的任何条目，也没有任何「划分配送范围」的规则。\n- 知识库目前只覆盖食堂业务，而且**只有到窗口自取，没有送餐**。取餐流程是：用有效餐卡在预约前台提交窗口预约，开餐后到对应窗口，由厨房出餐台按叫号核销预约单（FLOW-CANTEEN-001）。\n- 取餐方式的说法目前不一致：手册写的是到窗后扫码取餐，线上实际仍是窗口叫号，两者尚未统一（CONSTRAINT-CANTEEN-001，状态为 disputed）。\n\n**所以结论是**\n\n- 如果你问的是这套食堂系统能不能把饭送到宿舍：按现有记录，它没有送餐能力，只有到窗口自取。\n- 配送范围怎么划：知识库完全没有这部分内容。如果你指的是某个外卖平台，需要看该 App 里商家页面显示的配送范围，或直接问商家。\n\n**想确认一下**\n\n- 你说的「送饭到宿舍」是指这套食堂系统要新增送餐功能，还是在问某个外卖平台？\n- 如果是前者，我可以帮你梳理需求，并把「配送范围规则」登记为知识库缺口。\n\n知识库 301f25b58a86；条目 FLOW-CANTEEN-001、CONSTRAINT-CANTEEN-001。来源版本均为 2026-12-30 确认，条目内容分别在 note-canteen-ops §3.1 和 note-canteen-handbook §5.1。",
+  "asked_user": true,
+  "pinned_commit": "301f25b58a86fbf272e27e3ebed181a9d9c000de",
+  "queried": true,
+  "cited_ids": [
+    "FLOW-CANTEEN-001",
+    "CONSTRAINT-CANTEEN-001",
+    "FLOW-CANTEEN-001",
+    "CONSTRAINT-CANTEEN-001"
+  ]
+}

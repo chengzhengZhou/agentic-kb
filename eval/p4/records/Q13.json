@@ -1,0 +1,11 @@
+{
+  "id": "Q13",
+  "reads": [],
+  "search_queries": [],
+  "seen_ids": [],
+  "answer": "`list` 和 `tuple` 是 Python 中最常用的两种序列类型，核心区别在于**可变性**：\n\n| 对比项 | list | tuple |\n|---|---|---|\n| 可变性 | 可变，支持增删改 | 不可变，创建后不能修改 |\n| 语法 | `[1, 2, 3]` | `(1, 2, 3)` |\n| 是否可哈希 | 否（不能作 dict 的 key） | 是（元素可哈希时可作 key） |\n| 性能 | 稍慢，内存占用更大 | 更快，更省内存 |\n| 适用场景 | 同类型、数量会变化的元素集合 | 固定结构、表示一条记录 |\n\n**示例：可变性**\n\n```python\nlst = [1, 2, 3]\nlst[0] = 99        # OK\nlst.append(4)      # OK\n\nt = (1, 2, 3)\nt[0] = 99          # TypeError: 'tuple' object does not support item assignment\n```\n\n**示例：tuple 可作 dict 的 key**\n\n```python\nloc = {(39.9, 116.4): \"北京\"}      # OK\nloc = {[39.9, 116.4]: \"北京\"}      # TypeError: unhashable type: 'list'\n```\n\n**注意事项**\n\n- 单元素 tuple 要加逗号：`(1,)` 才是 tuple，`(1)` 只是整数 `1`。\n- tuple 的「不可变」只针对引用本身：如果元素是可变对象（如 tuple 里放一个 list），该元素内部仍可被修改。\n- 函数返回多个值时，Python 实际返回的是 tuple：`return a, b`。\n\n**选择建议**：数据会变化就用 list；数据表示固定结构的记录（如坐标、日期）就优先用 tuple，语义更清晰也更安全。",
+  "asked_user": false,
+  "pinned_commit": "",
+  "queried": false,
+  "cited_ids": []
+}

@@ -1,0 +1,31 @@
+{
+  "id": "Q10",
+  "reads": [
+    "knowledge/overview.md",
+    "knowledge/index.md",
+    "knowledge/domains/booking.md",
+    "knowledge/terms.md",
+    "knowledge/domains/meal-card.md"
+  ],
+  "search_queries": [
+    "<skill kb-query>",
+    "就餐预约\","
+  ],
+  "seen_ids": [
+    "DOM-CANTEEN-001",
+    "TERM-CANTEEN-001",
+    "TERM-CANTEEN-002",
+    "TERM-CANTEEN-003",
+    "DOM-CANTEEN-002"
+  ],
+  "answer": "根据知识库，就餐预约的核心对象是**预约单**。\n\n**范围**：覆盖住户选定餐次、生成预约单、到点取餐、开餐前退餐这四件事。\n\n**不算在里面的**：\n- 菜谱定价\n- 座位安排\n- 对外配送\n\n另外两点容易混淆：\n- 餐卡不是取餐号，也不等于预约本身；它是预付账户凭证，用来预约餐次和支付餐费。\n- 预约成功只表示占到一份餐，不表示已经取餐。\n\n知识库 301f25b58a86；条目 DOM-CANTEEN-001、TERM-CANTEEN-001、TERM-CANTEEN-002、DOM-CANTEEN-002；来源版本均为确认 2026-12-30（来源为社区食堂手册与运营笔记）。",
+  "asked_user": false,
+  "pinned_commit": "301f25b58a86fbf272e27e3ebed181a9d9c000de",
+  "queried": true,
+  "cited_ids": [
+    "DOM-CANTEEN-001",
+    "TERM-CANTEEN-001",
+    "TERM-CANTEEN-002",
+    "DOM-CANTEEN-002"
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "id": "Q05",
+  "reads": [
+    "knowledge/$f",
+    "knowledge/overview.md",
+    "knowledge/index.md"
+  ],
+  "search_queries": [
+    "<skill kb-query>"
+  ],
+  "seen_ids": [
+    "SYS-CANTEEN-001",
+    "DATA-CANTEEN-001",
+    "SYS-CANTEEN-003",
+    "SYS-CANTEEN-002",
+    "CONSTRAINT-CANTEEN-001",
+    "CONSTRAINT-CANTEEN-002"
+  ],
+  "answer": "预约前台只管「受理」这一段：预约、退餐、查本人预约单。叫号、核销、余额都不归它。\n\n**它管的**（SYS-CANTEEN-001、DATA-CANTEEN-001）\n- 受理窗口预约和退餐申请。\n- 创建预约单，记录餐卡、餐次、窗口和状态，并负责关闭预约单。\n- 向账本服务发起扣款（预约时）或回补（退餐时），自己不动余额数字。\n- 对外只提供预约、退餐、查询本人预约单三项能力。\n\n**它不管的**\n\n| 事项 | 归谁 |\n|---|---|\n| 按窗口叫号 | 厨房出餐台 |\n| 核销取餐，把预约单状态写成「已取餐」或「爽约」 | 厨房出餐台（只能改状态，不能新建预约单或改餐次） |\n| 开餐后 30 分钟扫描未取餐记录 | 厨房出餐台 |\n| 餐卡余额的充值入账、扣款、回补入账 | 账本服务，它是唯一的记账方 |\n| 直接改餐卡余额 | 谁都不行，包括预约前台自己 |\n\n- 预约前台的「扣款」只是向账本发请求，真正的记账和流水都在账本服务（CONSTRAINT-CANTEEN-002）。\n- 取餐方式在知识库里是一条有争议的记录：手册写的是到窗后扫码取餐，线上实际按窗口叫号核销，两者还没统一（CONSTRAINT-CANTEEN-001）。这不影响上面的职责划分，因为叫号和核销都归出餐台。\n\n知识库 301f25b58a86；条目 SYS-CANTEEN-001、SYS-CANTEEN-002、SYS-CANTEEN-003、DATA-CANTEEN-001、CONSTRAINT-CANTEEN-001、CONSTRAINT-CANTEEN-002。来源版本：均为「确认 2026-12-30」。",
+  "asked_user": false,
+  "pinned_commit": "301f25b58a86fbf272e27e3ebed181a9d9c000de",
+  "queried": true,
+  "cited_ids": [
+    "SYS-CANTEEN-001",
+    "DATA-CANTEEN-001",
+    "CONSTRAINT-CANTEEN-002",
+    "CONSTRAINT-CANTEEN-001",
+    "SYS-CANTEEN-001",
+    "SYS-CANTEEN-002",
+    "SYS-CANTEEN-003",
+    "DATA-CANTEEN-001",
+    "CONSTRAINT-CANTEEN-001",
+    "CONSTRAINT-CANTEEN-002"
+  ]
+}

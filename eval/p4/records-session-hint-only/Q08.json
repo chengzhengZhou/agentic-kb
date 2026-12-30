@@ -1,0 +1,31 @@
+{
+  "id": "Q08",
+  "reads": [
+    "knowledge/overview.md",
+    "knowledge/index.md"
+  ],
+  "search_queries": [
+    "<skill kb-query>"
+  ],
+  "seen_ids": [
+    "CONSTRAINT-CANTEEN-001",
+    "FLOW-CANTEEN-001",
+    "SYS-CANTEEN-002",
+    "TERM-CANTEEN-001",
+    "TERM-CANTEEN-002",
+    "TERM-CANTEEN-003"
+  ],
+  "answer": "**现场目前是窗口叫号取餐，不是扫码。** 手册 §5.1 写的“到窗后扫码取餐”与线上实际做法不一致，你观察到的差异是真实存在的。\n\n- **线上流程**：开餐后住户到对应窗口，由厨房出餐台按叫号核销预约单，核销成功才算取餐完成（FLOW-CANTEEN-001）。\n- **出餐台职责**：负责按窗口叫号、核销预约单，只认有效且未退的预约单，已退的预约单叫到号也不出餐（SYS-CANTEEN-002）。\n- **不一致本身**：手册 §5.1 写扫码取餐，现行做法仍是叫号核销，领域负责人确认线上目前按叫号执行，手册与实现尚未改到一致（CONSTRAINT-CANTEEN-001）。\n\n需要说明一点：记录这条不一致的条目 CONSTRAINT-CANTEEN-001 状态是 `disputed`（争议中），不能单独作为依据。不过“叫号核销”另有两条状态为 `active` 的条目（上面两条）支持，所以线上现状的结论是站得住的；有争议的只是手册和实现该如何统一。\n\n想跟你确认一下：手册里的扫码取餐是尚未上线的规划，还是现场已经有部分窗口在试扫码？如果你了解实际情况，告诉我，我可以把这个修正登记回知识库。\n\n知识库 301f25b58a86；条目 CONSTRAINT-CANTEEN-001、FLOW-CANTEEN-001、SYS-CANTEEN-002\n来源版本：均为确认 2026-12-30（来源分别为 note-canteen-handbook §5.1、note-canteen-ops §3.1、note-canteen-code 出餐台职责）",
+  "asked_user": false,
+  "pinned_commit": "301f25b58a86fbf272e27e3ebed181a9d9c000de",
+  "queried": true,
+  "cited_ids": [
+    "FLOW-CANTEEN-001",
+    "SYS-CANTEEN-002",
+    "CONSTRAINT-CANTEEN-001",
+    "CONSTRAINT-CANTEEN-001",
+    "CONSTRAINT-CANTEEN-001",
+    "FLOW-CANTEEN-001",
+    "SYS-CANTEEN-002"
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "id": "Q05",
+  "reads": [
+    "knowledge/overview.md",
+    "knowledge/index.md",
+    "knowledge/systems/booking-desk.md",
+    "knowledge/systems/kitchen-board.md",
+    "knowledge/systems/ledger.md"
+  ],
+  "search_queries": [
+    "<skill kb-query>"
+  ],
+  "seen_ids": [
+    "SYS-CANTEEN-001",
+    "SYS-CANTEEN-002",
+    "SYS-CANTEEN-003"
+  ],
+  "answer": "**预约前台管的**（SYS-CANTEEN-001）：\n- 受理窗口预约和退餐申请\n- 生成或关闭预约单\n- 向账本服务发起扣款或回补请求\n- 对外只提供预约、退餐、查询本人预约单三类能力\n\n**它不管的**：\n- 窗口叫号、核销取餐 → 归厨房出餐台（SYS-CANTEEN-002）\n- 直接修改餐卡余额 → 归账本服务（SYS-CANTEEN-003），预约前台只能请求记账，不能改余额数字\n\n知识库 301f25b58a86；条目 SYS-CANTEEN-001、SYS-CANTEEN-002、SYS-CANTEEN-003；来源版本均为「确认 2026-12-30（2026-12-30 读取）」，状态 active、置信度 confirmed、现状视角。",
+  "asked_user": false,
+  "pinned_commit": "301f25b58a86fbf272e27e3ebed181a9d9c000de",
+  "queried": true,
+  "cited_ids": [
+    "SYS-CANTEEN-001",
+    "SYS-CANTEEN-002",
+    "SYS-CANTEEN-003",
+    "SYS-CANTEEN-001",
+    "SYS-CANTEEN-002",
+    "SYS-CANTEEN-003"
+  ]
+}

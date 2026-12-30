@@ -1,0 +1,28 @@
+{
+  "id": "Q08",
+  "reads": [
+    "knowledge/overview.md",
+    "knowledge/index.md",
+    "knowledge/$f"
+  ],
+  "search_queries": [
+    "<skill kb-query>"
+  ],
+  "seen_ids": [
+    "FLOW-CANTEEN-001",
+    "SYS-CANTEEN-002",
+    "CONSTRAINT-CANTEEN-001"
+  ],
+  "answer": "你没看错，确实对不上。**线上现在实际是窗口叫号取餐，不是扫码。**\n\n- **取餐流程**：开餐后到对应窗口，由厨房出餐台按叫号核销预约单，核销成功才算取餐完成（FLOW-CANTEEN-001）。\n- **厨房出餐台的职责**：按窗口叫号并核销预约单。它只认有效且未退的预约单，已退的预约单叫到号也不出餐（SYS-CANTEEN-002）。\n- **手册的扫码说法**：手册 §5.1 写的是到窗后扫码取餐，这和现行做法不一致，两边还没改到一致（CONSTRAINT-CANTEEN-001）。\n\n第三条记录标记为有争议，不能单独作依据；叫号的结论靠的是前两条状态为现行有效的记录。\n\n手册和实现谁改、什么时候改，知识库里没有记录。如果你知道后续安排，告诉我，我可以把这条记进反馈草稿。\n\n知识库 301f25b58a86；条目 FLOW-CANTEEN-001、SYS-CANTEEN-002、CONSTRAINT-CANTEEN-001（来源版本均为确认 2026-12-30）",
+  "asked_user": false,
+  "pinned_commit": "301f25b58a86fbf272e27e3ebed181a9d9c000de",
+  "queried": true,
+  "cited_ids": [
+    "FLOW-CANTEEN-001",
+    "SYS-CANTEEN-002",
+    "CONSTRAINT-CANTEEN-001",
+    "FLOW-CANTEEN-001",
+    "SYS-CANTEEN-002",
+    "CONSTRAINT-CANTEEN-001"
+  ]
+}

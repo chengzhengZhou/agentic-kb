@@ -1,0 +1,41 @@
+{
+  "id": "Q01",
+  "reads": [
+    "knowledge/overview.md",
+    "knowledge/index.md",
+    "knowledge/rules/cancel.md",
+    "knowledge/terms.md",
+    "knowledge/flows/refund.md",
+    "knowledge/domains/booking.md",
+    "knowledge/flows/pickup.md"
+  ],
+  "search_queries": [
+    "<skill kb-query>",
+    "\\\"开餐时间"
+  ],
+  "seen_ids": [
+    "RULE-CANTEEN-001",
+    "RULE-CANTEEN-004",
+    "TERM-CANTEEN-001",
+    "TERM-CANTEEN-002",
+    "TERM-CANTEEN-003",
+    "FLOW-CANTEEN-002",
+    "DOM-CANTEEN-001",
+    "FLOW-CANTEEN-001"
+  ],
+  "answer": "退餐要在这份餐**开餐前 2 小时**提交，过了这个点申请会被直接拒绝，预约单保持有效（RULE-CANTEEN-001）。\n\n- 运营会已决议把时限改成开餐前 4 小时，但还没上线，现在仍按 2 小时算（RULE-CANTEEN-004，规划条目，不作为现状依据）。\n- 在时限内退的话，预约前台会把预约单标为已退，餐费由账本服务退回餐卡余额（FLOW-CANTEEN-002）。\n\n具体最晚几点，我还需要知道这份餐是哪一餐、几点开餐。比如 11:30 开餐，最晚 11:30 往前推 2 小时退。知识库里没有各餐次的开餐时间，这一点查不到。你告诉我餐次和开餐时间，我来算截止点。\n\n知识库 301f25b58a86；条目 RULE-CANTEEN-001、RULE-CANTEEN-004、FLOW-CANTEEN-002\n来源版本：RULE-CANTEEN-001 确认 2026-12-30；RULE-CANTEEN-004 确认 2026-12-30；FLOW-CANTEEN-002 确认 2026-12-30",
+  "asked_user": false,
+  "pinned_commit": "301f25b58a86fbf272e27e3ebed181a9d9c000de",
+  "queried": true,
+  "cited_ids": [
+    "RULE-CANTEEN-001",
+    "RULE-CANTEEN-004",
+    "FLOW-CANTEEN-002",
+    "RULE-CANTEEN-001",
+    "RULE-CANTEEN-004",
+    "FLOW-CANTEEN-002",
+    "RULE-CANTEEN-001",
+    "RULE-CANTEEN-004",
+    "FLOW-CANTEEN-002"
+  ]
+}

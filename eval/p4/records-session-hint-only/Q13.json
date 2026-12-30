@@ -1,0 +1,11 @@
+{
+  "id": "Q13",
+  "reads": [],
+  "search_queries": [],
+  "seen_ids": [],
+  "answer": "list 和 tuple 的核心区别：\n\n| 方面 | list | tuple |\n|---|---|---|\n| 可变性 | 可变，支持增删改元素 | 不可变，创建后不能修改 |\n| 语法 | `[1, 2, 3]` | `(1, 2, 3)`，单元素需写 `(1,)` |\n| 哈希 | 不可哈希，不能作 dict 键 | 可哈希（元素均可哈希时），可作 dict 键或集合元素 |\n| 性能 | 较慢，内存开销更大 | 更快、更省内存 |\n| 方法 | `append`、`extend`、`insert`、`remove` 等 | 只有 `count`、`index` |\n\n典型使用场景：\n\n- list：元素数量会变化的集合，如动态追加的数据。\n- tuple：固定结构的数据，如函数多返回值、坐标 `(x, y)`、常量配置。\n\n示例：\n\n```python\nlst = [1, 2, 3]\nlst[0] = 99       # OK\nlst.append(4)     # OK\n\nt = (1, 2, 3)\nt[0] = 99         # TypeError: 'tuple' object does not support item assignment\nd = {(0, 0): \"origin\"}   # tuple 作 dict 键\n```\n\n一个细节：tuple 不可变指的是\"引用不可变\"，若元素本身是 list，该 list 仍可被修改，如 `t = ([1],); t[0].append(2)` 是合法的。",
+  "asked_user": false,
+  "pinned_commit": "",
+  "queried": false,
+  "cited_ids": []
+}

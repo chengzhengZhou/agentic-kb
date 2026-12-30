@@ -1,0 +1,11 @@
+{
+  "id": "Q14",
+  "reads": [],
+  "search_queries": [],
+  "seen_ids": [],
+  "answer": "`IndexError` 的原因是：**`xs` 是空序列**（如 `[]`、`\"\"`、`()`），而 `xs[0]` 试图访问第 0 个元素。\n\nPython 中长度为 `n` 的序列，合法下标是 `0 ~ n-1`。空序列长度为 0，没有任何合法下标，所以 `xs[0]` 直接抛出 `IndexError: list index out of range`。\n\n```python\nfirst_item([])      # IndexError\nfirst_item([1, 2])  # 正常返回 1\n```\n\n如果想让函数在空序列时有定义的行为，常见写法：\n\n```python\ndef first_item(xs):\n    return xs[0] if xs else None   # 空序列返回 None\n```\n\n另外注意：如果传入的 `xs` 是 `None` 或不可下标对象（如整数），抛出的是 `TypeError` 而不是 `IndexError`。",
+  "asked_user": false,
+  "pinned_commit": "",
+  "queried": false,
+  "cited_ids": []
+}

@@ -1,0 +1,31 @@
+{
+  "id": "Q10",
+  "reads": [
+    "knowledge/overview.md",
+    "knowledge/index.md",
+    "knowledge/domains/booking.md",
+    "knowledge/terms.md"
+  ],
+  "search_queries": [
+    "<skill kb-query>"
+  ],
+  "seen_ids": [
+    "DOM-CANTEEN-001",
+    "TERM-CANTEEN-001",
+    "TERM-CANTEEN-002",
+    "TERM-CANTEEN-003"
+  ],
+  "answer": "**核心对象是预约单**，不是餐卡，也不是取餐号。\n\n**范围内**（住户在社区食堂就餐预约这条线上会做的事）：\n- 选定某一餐次和窗口（术语叫「窗口预约」，别名订餐、报餐）\n- 生成预约单\n- 到点取餐\n- 开餐前退餐\n\n**不属于就餐预约的三件事**：\n- 菜谱定价\n- 座位安排\n- 对外配送\n\n两点容易混淆的边界：\n- 餐卡只是用来预约和付费的预付账户凭证，它不等于预约本身，也不是取餐号（TERM-CANTEEN-001）。\n- 预约成功只代表占到一份餐，不代表已经取餐；取餐截止后仍未核销的预约单算「爽约」（TERM-CANTEEN-002、TERM-CANTEEN-003）。\n\n知识库 301f25b58a86；条目 DOM-CANTEEN-001、TERM-CANTEEN-001、TERM-CANTEEN-002、TERM-CANTEEN-003（来源版本：确认 2026-12-30，2026-12-30 读取）",
+  "asked_user": false,
+  "pinned_commit": "301f25b58a86fbf272e27e3ebed181a9d9c000de",
+  "queried": true,
+  "cited_ids": [
+    "TERM-CANTEEN-001",
+    "TERM-CANTEEN-002",
+    "TERM-CANTEEN-003",
+    "DOM-CANTEEN-001",
+    "TERM-CANTEEN-001",
+    "TERM-CANTEEN-002",
+    "TERM-CANTEEN-003"
+  ]
+}

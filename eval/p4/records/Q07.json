@@ -1,0 +1,34 @@
+{
+  "id": "Q07",
+  "reads": [
+    "\\\"knowledge/$f\\\"",
+    "knowledge/overview.md",
+    "knowledge/index.md"
+  ],
+  "search_queries": [
+    "<skill kb-query>"
+  ],
+  "seen_ids": [
+    "RULE-CANTEEN-003",
+    "DECISION-CANTEEN-001",
+    "TERM-CANTEEN-001",
+    "TERM-CANTEEN-002",
+    "TERM-CANTEEN-003",
+    "RULE-CANTEEN-001",
+    "RULE-CANTEEN-004"
+  ],
+  "answer": "连续爽约三次会被暂停预约七天，七天后自动恢复。\n\n- **怎么算爽约**：预约单在开餐后 30 分钟仍未核销，就记一次爽约；爽约记录挂在餐卡上。只要在开餐前 2 小时内按规则退掉，就不会记爽约。\n- **连续三次的后果**：同一张餐卡连续爽约三次后，这张卡的预约功能暂停七天，由预约前台执行，七天后自动恢复。\n- **退餐时限**：退餐必须在开餐前 2 小时提交，过了这个时间的退餐申请会被拒绝，预约单仍然有效。运营会上曾决定改成开餐前 4 小时，但还没有上线，现在仍按 2 小时执行。\n\n知识库里没有说明两件事：中间取餐一次后“连续”的计数是否清零，以及爽约后餐费是否退回余额。\n\n知识库 301f25b58a86；条目 RULE-CANTEEN-003、DECISION-CANTEEN-001、RULE-CANTEEN-001、RULE-CANTEEN-004\n\n来源版本：RULE-CANTEEN-003 为 note-canteen-ops §2.4（确认 2026-12-30）；DECISION-CANTEEN-001 为 note-canteen-meeting 决议 1（确认 2026-12-30）；RULE-CANTEEN-001 为 note-canteen-handbook §4.1（确认 2026-12-30）；RULE-CANTEEN-004 为 note-canteen-meeting 决议 3（确认 2026-12-30，规划视角，仅作提示，不作为现状依据）。",
+  "asked_user": false,
+  "pinned_commit": "301f25b58a86fbf272e27e3ebed181a9d9c000de",
+  "queried": true,
+  "cited_ids": [
+    "RULE-CANTEEN-003",
+    "DECISION-CANTEEN-001",
+    "RULE-CANTEEN-001",
+    "RULE-CANTEEN-004",
+    "RULE-CANTEEN-003",
+    "DECISION-CANTEEN-001",
+    "RULE-CANTEEN-001",
+    "RULE-CANTEEN-004"
+  ]
+}

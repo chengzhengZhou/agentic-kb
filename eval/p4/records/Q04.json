@@ -1,0 +1,33 @@
+{
+  "id": "Q04",
+  "reads": [
+    "knowledge/overview.md",
+    "knowledge/index.md",
+    "knowledge/$f"
+  ],
+  "search_queries": [
+    "<skill kb-query>"
+  ],
+  "seen_ids": [
+    "FLOW-CANTEEN-001",
+    "CONSTRAINT-CANTEEN-001",
+    "SYS-CANTEEN-002",
+    "TERM-CANTEEN-001",
+    "TERM-CANTEEN-002",
+    "TERM-CANTEEN-003",
+    "RULE-CANTEEN-003"
+  ],
+  "answer": "按知识库里的现行流程，取餐靠**窗口叫号**，不需要额外操作：\n\n1. 预约成功后，系统会生成一张预约单，餐费已由账本服务扣减。\n2. 开餐后，到你预约时选定的那个窗口等候叫号。\n3. 叫到号后由厨房出餐台核销预约单，核销成功即取餐完成。\n\n需要注意的几点：\n\n- **要在开餐后 30 分钟内取**，否则预约单会被记一次爽约（按时退餐的不记）。\n- 已退的预约单即使叫到号也不会出餐。\n- 餐卡是用来预约和付款的，**不是取餐号**，取餐时以预约单为准。\n- 食堂手册 §5.1 写的是\"到窗后扫码取餐\"，这与线上实际的叫号做法不一致，手册尚未更新。以现行做法为准，如果你在现场被要求扫码，可以告诉我，我再核实。\n\n知识库 301f25b58a86；条目 FLOW-CANTEEN-001、SYS-CANTEEN-002、TERM-CANTEEN-001、TERM-CANTEEN-002、RULE-CANTEEN-003、CONSTRAINT-CANTEEN-001（来源版本：均为\"确认 2026-12-30\"；其中 CONSTRAINT-CANTEEN-001 状态为 disputed，仅用于说明手册与线上的不一致，不单独作依据）",
+  "asked_user": false,
+  "pinned_commit": "301f25b58a86fbf272e27e3ebed181a9d9c000de",
+  "queried": true,
+  "cited_ids": [
+    "FLOW-CANTEEN-001",
+    "SYS-CANTEEN-002",
+    "TERM-CANTEEN-001",
+    "TERM-CANTEEN-002",
+    "RULE-CANTEEN-003",
+    "CONSTRAINT-CANTEEN-001",
+    "CONSTRAINT-CANTEEN-001"
+  ]
+}

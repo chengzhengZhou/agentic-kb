@@ -1,0 +1,23 @@
+{
+  "id": "Q03",
+  "reads": [
+    "knowledge/overview.md",
+    "knowledge/index.md"
+  ],
+  "search_queries": [
+    "<skill kb-query>"
+  ],
+  "seen_ids": [
+    "RULE-CANTEEN-002",
+    "TERM-CANTEEN-001",
+    "TERM-CANTEEN-002",
+    "TERM-CANTEEN-003"
+  ],
+  "answer": "不能。一张餐卡在同一个餐次（午餐或晚餐）里只能预约一份，再订第二份会被拒绝。午餐和晚餐是不同餐次，互不影响，所以中午一份、晚上再订一份是可以的。\n\n如果确实需要两份，知识库没有写代订或多人合订的做法，这一点建议直接问食堂。\n\n知识库 301f25b58a86；条目 RULE-CANTEEN-002（来源：note-canteen-handbook §4.2，确认 2026-12-30）",
+  "asked_user": false,
+  "pinned_commit": "301f25b58a86fbf272e27e3ebed181a9d9c000de",
+  "queried": true,
+  "cited_ids": [
+    "RULE-CANTEEN-002"
+  ]
+}

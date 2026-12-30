@@ -1,0 +1,31 @@
+{
+  "id": "Q02",
+  "reads": [
+    "knowledge/overview.md",
+    "knowledge/index.md"
+  ],
+  "search_queries": [
+    "<skill kb-query>",
+    "\\\"餐卡"
+  ],
+  "seen_ids": [
+    "TERM-CANTEEN-001",
+    "TERM-CANTEEN-002",
+    "TERM-CANTEEN-003",
+    "DOM-CANTEEN-001",
+    "DOM-CANTEEN-002",
+    "RULE-CANTEEN-002"
+  ],
+  "answer": "不是一回事。餐卡是账户凭证，窗口预约是用这张卡做的一个动作。\n\n**餐卡**\n- 青石巷社区食堂发给住户的预付账户凭证（别名：饭卡、食堂卡）。\n- 用来预约餐次和支付餐费。\n- 账户上记录预付余额和爽约次数；充值、扣餐费、退餐回补都记在这里。\n- 它不是取餐号，也不提供提现，不记录取餐叫号。\n\n**窗口预约**\n- 住户在开餐前选定某一餐次和窗口，生成一张预约单的动作（别名：订餐、报餐）。\n- 预约成功只表示占到一份餐，不表示已经取餐。\n\n**两者的关系**\n- 餐卡是预约时使用的账户，窗口预约是在餐卡账户上发生的操作。\n- 一张餐卡在同一餐次（午餐或晚餐）只能预约一份，再订第二份会被拒绝；不同餐次互不影响。\n- 预约单在取餐截止后仍未核销，就算爽约，爽约记录挂在餐卡上。\n\n知识库 301f25b58a86；条目 TERM-CANTEEN-001、TERM-CANTEEN-002、TERM-CANTEEN-003、DOM-CANTEEN-001、DOM-CANTEEN-002、RULE-CANTEEN-002\n\n来源版本：均为 note-canteen-handbook / note-canteen-ops，确认 2026-12-30（2026-12-30 读取）。",
+  "asked_user": false,
+  "pinned_commit": "301f25b58a86fbf272e27e3ebed181a9d9c000de",
+  "queried": true,
+  "cited_ids": [
+    "TERM-CANTEEN-001",
+    "TERM-CANTEEN-002",
+    "TERM-CANTEEN-003",
+    "DOM-CANTEEN-001",
+    "DOM-CANTEEN-002",
+    "RULE-CANTEEN-002"
+  ]
+}

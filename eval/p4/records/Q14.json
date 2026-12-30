@@ -1,0 +1,11 @@
+{
+  "id": "Q14",
+  "reads": [],
+  "search_queries": [],
+  "seen_ids": [],
+  "answer": "`xs[0]` 取的是序列中下标为 0 的元素，只有当 `xs` 是空序列（如 `[]`、`()`、`\"\"`）时才会抛 `IndexError`，因为空序列里没有任何元素，下标 0 超出范围。\n\n几种常见触发情况：\n\n```python\nfirst_item([])        # IndexError: list index out of range\nfirst_item(\"\")        # IndexError: string index out of range\nfirst_item(())        # IndexError: tuple index out of range\nfirst_item(None)      # TypeError（不是 IndexError，注意区分）\n```\n\n如果想避免报错，可以先判断是否为空：\n\n```python\ndef first_item(xs):\n    return xs[0] if xs else None\n```\n\n或者明确要求调用方保证传入非空序列，让 `IndexError` 作为参数错误暴露出来。",
+  "asked_user": false,
+  "pinned_commit": "",
+  "queried": false,
+  "cited_ids": []
+}

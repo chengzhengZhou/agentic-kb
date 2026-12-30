@@ -1,0 +1,30 @@
+{
+  "id": "Q06",
+  "reads": [
+    "knowledge/overview.md",
+    "knowledge/index.md",
+    "knowledge/data/booking-order.md",
+    "knowledge/systems/kitchen-board.md",
+    "knowledge/systems/booking-desk.md",
+    "knowledge/flows/pickup.md"
+  ],
+  "search_queries": [
+    "<skill kb-query>"
+  ],
+  "seen_ids": [
+    "DATA-CANTEEN-001",
+    "SYS-CANTEEN-002",
+    "SYS-CANTEEN-001",
+    "FLOW-CANTEEN-001"
+  ],
+  "answer": "**预约单是谁写进去的**：由预约前台创建。预约单上记录餐卡、餐次、窗口和状态。\n\n**厨房能不能直接改它的状态**：只能改一部分。厨房出餐台可以把预约单的状态写成“已取餐”或“爽约”，但：\n\n- 不能新建预约单\n- 不能改餐次\n- 不接受新预约，不办理退餐，也不改餐卡余额\n\n另外，厨房核销时只认有效且未退的预约单，已退的预约单即使叫到号也不出餐。\n\n职责分工上，预约前台负责生成和关闭预约单，并请账本服务扣款或回补；厨房出餐台负责按窗口叫号、核销，以及在开餐后 30 分钟扫描未取餐记录。\n\n知识库 301f25b58a86；条目 DATA-CANTEEN-001、SYS-CANTEEN-001、SYS-CANTEEN-002、FLOW-CANTEEN-001（来源版本均为“确认 2026-12-30”）",
+  "asked_user": false,
+  "pinned_commit": "301f25b58a86fbf272e27e3ebed181a9d9c000de",
+  "queried": true,
+  "cited_ids": [
+    "DATA-CANTEEN-001",
+    "SYS-CANTEEN-001",
+    "SYS-CANTEEN-002",
+    "FLOW-CANTEEN-001"
+  ]
+}

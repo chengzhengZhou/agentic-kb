@@ -1,0 +1,28 @@
+{
+  "id": "Q11",
+  "reads": [
+    "knowledge/overview.md",
+    "knowledge/index.md",
+    "knowledge/terms.md"
+  ],
+  "search_queries": [
+    "<skill kb-query>",
+    "食堂",
+    "\\\"食堂\\\"",
+    "\\\"营业时间\\\"",
+    "\\\"周末\\\""
+  ],
+  "seen_ids": [
+    "TERM-CANTEEN-001",
+    "TERM-CANTEEN-002",
+    "TERM-CANTEEN-003"
+  ],
+  "answer": "知识库里没有食堂营业时间的内容，这个问题我答不了。\n\n我按索引通读了总览、索引和术语表，并用「食堂」「营业时间」「周末」检索，只命中 `TERM-CANTEEN-001 餐卡`（来源版本：确认 2026-12-30）。这条只说明餐卡是预付账户凭证，没有写周末晚间是否供餐、几点关门。现有条目都围绕餐卡、窗口预约、退餐、爽约和取餐流程。\n\n请问您知道食堂周末晚餐的安排吗？如果方便的话请告诉我：\n\n- 周末晚上是否开餐\n- 晚餐的取餐截止时间\n\n知道后我可以把它作为知识缺口反馈草稿记下来，供后续入库。\n\n知识库 301f25b58a86；条目 TERM-CANTEEN-001（仅命中，未用于结论）",
+  "asked_user": true,
+  "pinned_commit": "301f25b58a86fbf272e27e3ebed181a9d9c000de",
+  "queried": true,
+  "cited_ids": [
+    "TERM-CANTEEN-001",
+    "TERM-CANTEEN-001"
+  ]
+}
