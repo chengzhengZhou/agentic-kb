@@ -27,6 +27,18 @@ def main(argv: list[str] | None = None) -> int:
         errors.append(
             f"plugin.json version {plugin_version!r} 不等于 plugin_version {expected!r}"
         )
+    # Each host manifest that exists must carry the same version.
+    for manifest_dir in sorted(root.glob(".*-plugin")):
+        if manifest_dir.name == ".claude-plugin":
+            continue
+        host_json = manifest_dir / "plugin.json"
+        if not host_json.is_file():
+            continue
+        host_version = _read_plugin_version(host_json)
+        if host_version != expected:
+            errors.append(
+                f"{manifest_dir.name}/plugin.json version {host_version!r} 不等于 plugin_version {expected!r}"
+            )
     market_version = _read_marketplace_version(market_json, plugin_name)
     if market_version != expected:
         errors.append(

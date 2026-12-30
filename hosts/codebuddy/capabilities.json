@@ -1,0 +1,10 @@
+{
+  "per_turn_hint": true,
+  "command_surface": "native",
+  "skill_discovery": "native",
+  "session_start": "native",
+  "ask_user": "native",
+  "write_worktree": "native",
+  "subagents": "native",
+  "merge_request": "push-option"
+}

@@ -11,7 +11,15 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from kb_lib.cli import EXIT_FAIL, EXIT_OK, bootstrap, plugin_root  # noqa: E402
 
 SCAN_DIRS = ("commands", "workflows", "skills", "agents", "reference", "templates")
-FORBIDDEN = ("CLAUDE_PLUGIN_ROOT", "claude plugin", ".claude-plugin", "/kb:")
+FORBIDDEN = (
+    "CLAUDE_PLUGIN_ROOT",
+    "claude plugin",
+    ".claude-plugin",
+    "CODEBUDDY_PLUGIN_ROOT",
+    "codebuddy plugin",
+    ".codebuddy-plugin",
+    "/kb:",
+)
 
 
 def main(argv: list[str] | None = None) -> int:

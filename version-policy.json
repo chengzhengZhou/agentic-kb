@@ -2,7 +2,7 @@
   "schema_version": 1,
   "plugin": "kb",
   "marketplace": "agentic-kb",
-  "plugin_version": "0.3.0",
+  "plugin_version": "0.4.0",
   "kb_format_min": 1,
   "kb_format_max": 1,
   "restart_required": true,
@@ -21,6 +21,11 @@
       "version": "0.3.0",
       "date": "2026-12-30",
       "notes": "P2：代码仓库入库，按系统的扫描子代理，提交号锁定与增量比对；文档与代码交叉核对；review 审核流程，采纳的提案落地合入。"
+    },
+    {
+      "version": "0.4.0",
+      "date": "2026-12-30",
+      "notes": "P4（宿主扩张）：新增 CodeBuddy 宿主适配，清单为 .codebuddy-plugin/plugin.json。会话启动 Hook 的公共逻辑移到 scripts/kb_lib/session_hook.py，各宿主只保留绑定。共享核心的命令、流程、技能、子代理没有为第二个宿主改动。"
     }
   ]
 }

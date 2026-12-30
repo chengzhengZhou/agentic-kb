@@ -1,0 +1,26 @@
+{
+  "plugin": "kb",
+  "arguments": "$ARGUMENTS",
+  "commands": {
+    "init": {
+      "host": "/kb:init",
+      "file": "commands/init.md"
+    },
+    "ingest": {
+      "host": "/kb:ingest",
+      "file": "commands/ingest.md"
+    },
+    "ask": {
+      "host": "/kb:ask",
+      "file": "commands/ask.md"
+    },
+    "connect": {
+      "host": "/kb:connect",
+      "file": "commands/connect.md"
+    },
+    "review": {
+      "host": "/kb:review",
+      "file": "commands/review.md"
+    }
+  }
+}

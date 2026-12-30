@@ -1,0 +1,27 @@
+{
+  "description": "SessionStart injects the knowledge-base session key and, when connected, the query hint. UserPromptSubmit repeats a one-line hint per turn.",
+  "hooks": {
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 \"${CODEBUDDY_PLUGIN_ROOT}/hosts/codebuddy/hook_session.py\"",
+            "timeout": 10
+          }
+        ]
+      }
+    ],
+    "UserPromptSubmit": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 \"${CODEBUDDY_PLUGIN_ROOT}/hosts/codebuddy/hook_session.py\"",
+            "timeout": 10
+          }
+        ]
+      }
+    ]
+  }
+}

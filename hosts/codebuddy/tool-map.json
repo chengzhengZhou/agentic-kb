@@ -1,0 +1,10 @@
+{
+  "读文件": "Read",
+  "写文件": [
+    "Write",
+    "Edit"
+  ],
+  "执行命令": "Bash",
+  "问用户": "AskUserQuestion",
+  "派发子代理": "Agent（subagent_type 取插件命名空间下的代理名，例如 kb:scan-rule；以 /agents 面板显示的名称为准）"
+}
