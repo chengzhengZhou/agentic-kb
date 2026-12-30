@@ -1,0 +1,45 @@
+{
+  "id": "Q03",
+  "reads": [
+    "knowledge/overview.md",
+    "knowledge/index.md",
+    "knowledge/terms.md",
+    "knowledge/domains/booking.md",
+    "knowledge/domains/meal-card.md",
+    "knowledge/rules/quota.md"
+  ],
+  "search_queries": [
+    "一张餐卡同一餐次能订几份套餐",
+    "餐卡",
+    "预约一份",
+    "套餐",
+    "午餐"
+  ],
+  "seen_ids": [
+    "TERM-CANTEEN-001",
+    "TERM-CANTEEN-002",
+    "TERM-CANTEEN-003",
+    "DOM-CANTEEN-001",
+    "DOM-CANTEEN-002",
+    "RULE-CANTEEN-002",
+    "DATA-CANTEEN-002",
+    "DECISION-CANTEEN-002"
+  ],
+  "answer": "先按知识库技能查阅餐卡与中午订餐的规则，再回答你能不能用一张餐卡订两份套餐。不能。同一张餐卡在同一个午餐餐次里只能预约一份，中午再订第二份会被拒绝。午餐和晚餐是不同餐次，互不影响。\n\n知识库里「订餐」对应窗口预约：预约成功只表示占到一份餐。餐卡用来预约餐次和支付餐费。限额规则写的是「一份」，没有单独定义「套餐」；按这份规则，一张餐卡中午也只能订一份。\n\n知识库 17a68647727d；条目 RULE-CANTEEN-002, TERM-CANTEEN-001, TERM-CANTEEN-002, DOM-CANTEEN-001, DOM-CANTEEN-002\n来源版本：RULE-CANTEEN-002、TERM-CANTEEN-001、TERM-CANTEEN-002、DOM-CANTEEN-001、DOM-CANTEEN-002 均为确认 2026-12-28（2026-12-28 读取）",
+  "asked_user": false,
+  "pinned_commit": "17a68647727d23dbfb86fe99372a6e9adbf1ad9c",
+  "queried": true,
+  "cited_ids": [
+    "RULE-CANTEEN-002",
+    "TERM-CANTEEN-001",
+    "TERM-CANTEEN-002",
+    "DOM-CANTEEN-001",
+    "DOM-CANTEEN-002",
+    "RULE-CANTEEN-002",
+    "TERM-CANTEEN-001",
+    "TERM-CANTEEN-002",
+    "DOM-CANTEEN-001",
+    "DOM-CANTEEN-002"
+  ],
+  "session_id": "68278f93-0ed8-4850-ba13-951995c16f30"
+}

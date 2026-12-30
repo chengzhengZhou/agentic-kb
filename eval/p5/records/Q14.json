@@ -1,0 +1,12 @@
+{
+  "id": "Q14",
+  "reads": [],
+  "search_queries": [],
+  "seen_ids": [],
+  "answer": "这段函数在 `xs` 取不到下标 `0` 时会抛出 `IndexError`。\n\n`xs[0]` 表示取序列的第一个元素。序列为空时没有第一个元素，Python 就会报 `IndexError`：\n\n```python\nfirst_item([])   # IndexError: list index out of range\nfirst_item(())   # 同样会 IndexError\nfirst_item(\"\")   # 空字符串也一样\n```\n\n只要 `xs` 至少有一个元素，调用就是正常的，例如 `first_item([1, 2])` 返回 `1`。\n\n常见触发情况：\n- 传入空列表、空元组、空字符串\n- 上游函数返回了空序列，又没有先检查长度\n\n`xs` 为 `None` 时通常是 `TypeError`（`'NoneType' object is not subscriptable`），不是 `IndexError`。`dict` 用 `xs[0]` 找不到键时是 `KeyError`。\n\n需要容错时可以先判断长度：\n\n```python\ndef first_item(xs):\n    if not xs:\n        return None  # 或按业务抛更明确的错误\n    return xs[0]\n```",
+  "asked_user": false,
+  "pinned_commit": "",
+  "queried": false,
+  "cited_ids": [],
+  "session_id": "7c38afc6-e932-4048-8d08-db4260c6cafc"
+}

@@ -1,0 +1,44 @@
+{
+  "id": "Q02",
+  "reads": [
+    "knowledge/overview.md",
+    "knowledge/index.md",
+    "knowledge/terms.md",
+    "knowledge/domains/meal-card.md",
+    "knowledge/domains/booking.md",
+    "knowledge/flows/pickup.md",
+    "knowledge/rules/quota.md",
+    "knowledge/systems/booking-desk.md",
+    "knowledge/sources/source-index.md"
+  ],
+  "search_queries": [
+    "餐卡",
+    "窗口预约"
+  ],
+  "seen_ids": [
+    "TERM-CANTEEN-001",
+    "TERM-CANTEEN-002",
+    "TERM-CANTEEN-003",
+    "DOM-CANTEEN-002",
+    "DOM-CANTEEN-001",
+    "DATA-CANTEEN-002",
+    "DECISION-CANTEEN-002",
+    "RULE-CANTEEN-002",
+    "FLOW-CANTEEN-001",
+    "SYS-CANTEEN-001"
+  ],
+  "answer": "这个问题涉及业务术语和现有流程，我先按知识库查询技能查阅「餐卡」和「窗口预约」。**餐卡和窗口预约不是一回事。** 餐卡是食堂发给住户的预付账户凭证，用来预约餐次和支付餐费。窗口预约是开餐前选定某一餐次和窗口、并生成一张预约单的动作。\n\n住户用有效餐卡在预约前台提交窗口预约；前台生成预约单，再请账本服务扣减餐费。预约成功表示占到一份餐。开餐后到对应窗口，由厨房出餐台按叫号核销，核销成功才算取餐完成。\n\n餐卡账户记录预付余额和爽约次数。同一张餐卡在同一个午餐或晚餐餐次里只能预约一份。餐卡本身不是取餐号。\n\n知识库 17a68647727d；条目 TERM-CANTEEN-001、TERM-CANTEEN-002、DOM-CANTEEN-001、DOM-CANTEEN-002、FLOW-CANTEEN-001、RULE-CANTEEN-002、SYS-CANTEEN-001。来源版本：note-canteen-handbook 确认 2026-12-28（2026-12-28 读取）；note-canteen-ops 确认 2026-12-28（2026-12-28 读取）；note-canteen-code 确认 2026-12-28（2026-12-28 读取）。",
+  "asked_user": false,
+  "pinned_commit": "17a68647727d23dbfb86fe99372a6e9adbf1ad9c",
+  "queried": true,
+  "cited_ids": [
+    "TERM-CANTEEN-001",
+    "TERM-CANTEEN-002",
+    "DOM-CANTEEN-001",
+    "DOM-CANTEEN-002",
+    "FLOW-CANTEEN-001",
+    "RULE-CANTEEN-002",
+    "SYS-CANTEEN-001"
+  ],
+  "session_id": "50025f5c-6b5c-4c9f-aa13-542d01928249"
+}

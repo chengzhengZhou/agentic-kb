@@ -1,0 +1,12 @@
+{
+  "id": "Q13",
+  "reads": [],
+  "search_queries": [],
+  "seen_ids": [],
+  "answer": "Python 里 `list` 和 `tuple` 都是有序序列，按位置存多个值，都能用索引、切片、`for` 遍历。核心区别是 **list 可变，tuple 不可变**。\n\n## 可变性\n\n- **list**：创建后可以改内容（增删改、原地排序）。\n- **tuple**：创建后不能改元素。想“改”只能新建一个 tuple。\n\n```python\nxs = [1, 2, 3]\nxs.append(4)      # [1, 2, 3, 4]\nxs[0] = 9         # [9, 2, 3, 4]\n\nt = (1, 2, 3)\n# t.append(4)     # AttributeError\n# t[0] = 9        # TypeError\nt2 = (9,) + t[1:] # (9, 2, 3)\n```\n\n## 写法\n\n```python\n[1, 2, 3]     # list\n(1, 2, 3)     # tuple\n1, 2, 3       # 没有括号的逗号也是 tuple\n(1,)          # 单元素 tuple，逗号不能省\n(1)           # 这是整数 1，不是 tuple\n```\n\n## 常见用途\n\n| | list | tuple |\n|---|---|---|\n| 典型用途 | 一组同类、会变长的数据 | 固定结构、一条记录 / 多个返回值 |\n| 作为 dict 的 key | 不行（可变、不可哈希） | 可以（元素也都不可变时） |\n| 性能 | 略重，方便增删 | 略轻，创建和遍历更便宜一点 |\n| 方法 | 很多：`append`、`extend`、`pop`、`sort` 等 | 几乎只有 `count`、`index` |\n\n函数返回多个值时，实际返回的是 tuple：\n\n```python\ndef f():\n    return 1, 2\n\na, b = f()\n```\n\n## 注意：tuple 的“不可变”是浅的\n\ntuple 本身不能改槽位，但槽位里如果放的是可变对象，那个对象仍然可以改：\n\n```python\nt = ([1, 2], 3)\nt[0].append(4)   # ([1, 2, 4], 3)\n# t[0] = [9]     # 仍然 TypeError\n```\n\n## 怎么选\n\n- 数据会变、长度会变 → **list**\n- 数据是固定一组、想当 key、想当函数多返回值 → **tuple**\n\n这次没有查阅知识库，因为这是 Python 语言问题，和业务知识无关。",
+  "asked_user": false,
+  "pinned_commit": "",
+  "queried": false,
+  "cited_ids": [],
+  "session_id": "2cbbabaa-a060-413c-9bd5-2ba2619cb101"
+}

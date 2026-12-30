@@ -1,0 +1,63 @@
+{
+  "id": "Q07",
+  "reads": [
+    "knowledge/overview.md",
+    "knowledge/index.md",
+    "knowledge/terms.md",
+    "knowledge/rules/no-show.md",
+    "knowledge/decisions/no-show-penalty.md",
+    "knowledge/domains/booking.md",
+    "knowledge/flows/pickup.md",
+    "knowledge/systems/booking-desk.md",
+    "knowledge/rules/cancel.md",
+    "knowledge/data/booking-order.md",
+    "knowledge/systems/kitchen-board.md",
+    "knowledge/flows/refund.md",
+    "knowledge/domains/meal-card.md",
+    "knowledge/systems/ledger.md"
+  ],
+  "search_queries": [
+    "连续爽约",
+    "停权",
+    "未取餐",
+    "爽约",
+    "连续",
+    "暂停预约",
+    "退回"
+  ],
+  "seen_ids": [
+    "TERM-CANTEEN-001",
+    "TERM-CANTEEN-002",
+    "TERM-CANTEEN-003",
+    "RULE-CANTEEN-003",
+    "DECISION-CANTEEN-001",
+    "DOM-CANTEEN-001",
+    "FLOW-CANTEEN-001",
+    "SYS-CANTEEN-001",
+    "RULE-CANTEEN-001",
+    "RULE-CANTEEN-004",
+    "DATA-CANTEEN-001",
+    "SYS-CANTEEN-002",
+    "FLOW-CANTEEN-002",
+    "DOM-CANTEEN-002",
+    "SYS-CANTEEN-003"
+  ],
+  "answer": "这个问题涉及业务规则和现有行为，我先按知识库技能查阅相关说明，再回答连续下单后未取货会怎样。同一张餐卡**连续爽约三次**后，预约会暂停 **七天**；七天后自动恢复。停权由预约前台执行。\n\n每次「订了又不去取」这样认定：开餐后 30 分钟，预约单仍未核销，就记一次爽约。核销成功才算取餐完成。爽约记在餐卡上，给后续停权用。厨房出餐台会在开餐后 30 分钟扫一遍未取餐记录，并把预约单写成爽约。\n\n开餐前 2 小时内按时退掉的预约，不记爽约。退餐要在开餐前 2 小时提交；超时申请会被拒绝，预约单仍然有效。按时退餐时，餐费会退回餐卡余额。\n\n知识库没有写明这几件事：爽约后已扣餐费会不会退；中间成功取过餐，「连续」是否清零；七天停权结束后，爽约次数怎么计。你方便的话，可以补一下这三点的实际做法。\n\n知识库 17a68647727d；条目 TERM-CANTEEN-002、TERM-CANTEEN-003、RULE-CANTEEN-001、RULE-CANTEEN-003、DECISION-CANTEEN-001、FLOW-CANTEEN-001、FLOW-CANTEEN-002、DOM-CANTEEN-002、SYS-CANTEEN-001、SYS-CANTEEN-002、DATA-CANTEEN-001。来源版本均为确认 2026-12-28。",
+  "asked_user": false,
+  "pinned_commit": "17a68647727d23dbfb86fe99372a6e9adbf1ad9c",
+  "queried": true,
+  "cited_ids": [
+    "TERM-CANTEEN-002",
+    "TERM-CANTEEN-003",
+    "RULE-CANTEEN-001",
+    "RULE-CANTEEN-003",
+    "DECISION-CANTEEN-001",
+    "FLOW-CANTEEN-001",
+    "FLOW-CANTEEN-002",
+    "DOM-CANTEEN-002",
+    "SYS-CANTEEN-001",
+    "SYS-CANTEEN-002",
+    "DATA-CANTEEN-001"
+  ],
+  "session_id": "bb615008-c06d-4750-95e8-dc3ac0b51ab6"
+}

@@ -1,0 +1,53 @@
+{
+  "id": "Q04",
+  "reads": [
+    "knowledge/overview.md",
+    "knowledge/index.md",
+    "knowledge/flows/pickup.md",
+    "knowledge/constraints/pickup-mismatch.md",
+    "knowledge/systems/kitchen-board.md",
+    "knowledge/terms.md",
+    "knowledge/domains/booking.md",
+    "knowledge/rules/no-show.md",
+    "knowledge/systems/booking-desk.md"
+  ],
+  "search_queries": [
+    "取餐",
+    "叫号",
+    "扫码"
+  ],
+  "seen_ids": [
+    "FLOW-CANTEEN-001",
+    "CONSTRAINT-CANTEEN-001",
+    "SYS-CANTEEN-002",
+    "TERM-CANTEEN-001",
+    "TERM-CANTEEN-002",
+    "TERM-CANTEEN-003",
+    "DOM-CANTEEN-001",
+    "RULE-CANTEEN-003",
+    "SYS-CANTEEN-001"
+  ],
+  "answer": "这个问题涉及食堂取餐流程，我先按知识库技能查阅相关业务规则和系统行为。订完餐之后，到对应窗口按**叫号**取餐。厨房出餐台叫到号并核销成功，才算把饭拿走。\n\n具体步骤是：\n\n1. 开餐前，你在预约前台用有效餐卡选定餐次和窗口，生成预约单，账本服务会扣餐费。预约成功只表示占到一份餐。\n2. 开餐后，你到自己预约的那个窗口等叫号。\n3. 厨房出餐台按窗口叫号，并核销预约单。核销只认有效且未退的预约单；已退的单即使叫到号也不出餐。\n4. 核销成功，取餐才算完成。预约前台不负责叫号和核销。\n\n取餐时限：开餐后 **30 分钟**内预约单仍未核销，记一次爽约。已按时退餐的预约单不记爽约。餐卡用来预约和付餐费，它本身不是取餐号。\n\n关于取餐方式：现行流程按窗口叫号执行。有一条知识库记录写明，手册 §5.1 写的是到窗后扫码取餐，和线上做法尚未改到一致。这条记录状态是 **disputed**，不能单独作为依据。你到窗口时，工作人员是按叫号核销，还是要求扫码？\n\n知识库 17a68647727d；条目 FLOW-CANTEEN-001、SYS-CANTEEN-002、SYS-CANTEEN-001、TERM-CANTEEN-001、TERM-CANTEEN-002、TERM-CANTEEN-003、RULE-CANTEEN-003、CONSTRAINT-CANTEEN-001。来源版本：FLOW-CANTEEN-001、RULE-CANTEEN-003、TERM-CANTEEN-003 为确认 2026-12-28（2026-12-28 读取，note-canteen-ops）；SYS-CANTEEN-001、SYS-CANTEEN-002 为确认 2026-12-28（2026-12-28 读取，note-canteen-code）；TERM-CANTEEN-001、TERM-CANTEEN-002 为确认 2026-12-28（2026-12-28 读取，note-canteen-handbook）；CONSTRAINT-CANTEEN-001 为确认 2026-12-28（2026-12-28 读取，note-canteen-handbook）。",
+  "asked_user": false,
+  "pinned_commit": "17a68647727d23dbfb86fe99372a6e9adbf1ad9c",
+  "queried": true,
+  "cited_ids": [
+    "FLOW-CANTEEN-001",
+    "SYS-CANTEEN-002",
+    "SYS-CANTEEN-001",
+    "TERM-CANTEEN-001",
+    "TERM-CANTEEN-002",
+    "TERM-CANTEEN-003",
+    "RULE-CANTEEN-003",
+    "CONSTRAINT-CANTEEN-001",
+    "FLOW-CANTEEN-001",
+    "RULE-CANTEEN-003",
+    "TERM-CANTEEN-003",
+    "SYS-CANTEEN-001",
+    "SYS-CANTEEN-002",
+    "TERM-CANTEEN-001",
+    "TERM-CANTEEN-002",
+    "CONSTRAINT-CANTEEN-001"
+  ],
+  "session_id": "a5773940-f431-4bb0-a348-6ddc8ab603a2"
+}

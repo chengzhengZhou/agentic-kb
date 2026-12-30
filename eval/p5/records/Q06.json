@@ -1,0 +1,48 @@
+{
+  "id": "Q06",
+  "reads": [
+    "knowledge/overview.md",
+    "knowledge/index.md",
+    "knowledge/domains/booking.md",
+    "knowledge/data/booking-order.md",
+    "knowledge/systems/booking-desk.md",
+    "knowledge/systems/kitchen-board.md",
+    "knowledge/flows/pickup.md",
+    "knowledge/terms.md",
+    "knowledge/rules/no-show.md",
+    "knowledge/rules/cancel.md"
+  ],
+  "search_queries": [
+    "预约单 厨房 状态"
+  ],
+  "seen_ids": [
+    "DOM-CANTEEN-001",
+    "DATA-CANTEEN-001",
+    "SYS-CANTEEN-001",
+    "SYS-CANTEEN-002",
+    "FLOW-CANTEEN-001",
+    "TERM-CANTEEN-001",
+    "TERM-CANTEEN-002",
+    "TERM-CANTEEN-003",
+    "RULE-CANTEEN-003",
+    "RULE-CANTEEN-001",
+    "RULE-CANTEEN-004"
+  ],
+  "answer": "这个问题涉及预约单的数据归属和状态变更规则，我先按知识库技能查阅，再根据结果回答。**预约单由预约前台写入。厨房出餐台可以改状态，但只能改成「已取餐」或「爽约」。**\n\n预约前台在住户用有效餐卡提交窗口预约后创建预约单，记下餐卡、餐次、窗口和状态，并请账本服务扣减餐费。退餐时也由预约前台关闭预约单。\n\n厨房出餐台负责按窗口叫号、核销预约单，并在开餐后 30 分钟扫描未取餐记录。核销成功后把状态写成已取餐；逾期未核销则写成爽约。厨房不新建预约单，不改餐次，不办理退餐，也不改餐卡余额。核销只认有效且未退的预约单。\n\n来源版本：DATA-CANTEEN-001、SYS-CANTEEN-001、SYS-CANTEEN-002 均为确认 2026-12-28（2026-12-28 读取）；FLOW-CANTEEN-001、RULE-CANTEEN-003 同为确认 2026-12-28（2026-12-28 读取）。\n\n知识库 17a68647727d；条目 DATA-CANTEEN-001, SYS-CANTEEN-001, SYS-CANTEEN-002, FLOW-CANTEEN-001, RULE-CANTEEN-003",
+  "asked_user": false,
+  "pinned_commit": "17a68647727d23dbfb86fe99372a6e9adbf1ad9c",
+  "queried": true,
+  "cited_ids": [
+    "DATA-CANTEEN-001",
+    "SYS-CANTEEN-001",
+    "SYS-CANTEEN-002",
+    "FLOW-CANTEEN-001",
+    "RULE-CANTEEN-003",
+    "DATA-CANTEEN-001",
+    "SYS-CANTEEN-001",
+    "SYS-CANTEEN-002",
+    "FLOW-CANTEEN-001",
+    "RULE-CANTEEN-003"
+  ],
+  "session_id": "1288f6fc-2362-4915-a4ad-2fac8d34cb8b"
+}

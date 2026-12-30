@@ -1,0 +1,33 @@
+{
+  "id": "Q09",
+  "reads": [
+    "knowledge/overview.md",
+    "knowledge/index.md",
+    "knowledge/terms.md",
+    "knowledge/domains/meal-card.md",
+    "knowledge/decisions/no-withdraw.md"
+  ],
+  "search_queries": [
+    "餐卡余额提现"
+  ],
+  "seen_ids": [
+    "TERM-CANTEEN-001",
+    "TERM-CANTEEN-002",
+    "TERM-CANTEEN-003",
+    "DOM-CANTEEN-002",
+    "DECISION-CANTEEN-002"
+  ],
+  "answer": "这个问题涉及餐卡余额和退款规则，我先按知识库技能查阅相关规定。先定位知识库插件根目录，再做连通性检查并同步镜像。餐卡里剩下的钱**提不出来**。\n\n青石巷社区食堂的餐卡是预付账户，余额只能用来预约本食堂的餐次并支付餐费。不能提现，也不能转到其他住户的餐卡。如果某笔预约已经按退餐规则退回，退的只是那一笔餐费，回到原来那张卡的余额里，同样不能取出。\n\n剩的钱可以继续用来订餐。\n\n知识库 17a68647727d；条目 TERM-CANTEEN-001、DOM-CANTEEN-002、DECISION-CANTEEN-002。来源版本：TERM-CANTEEN-001、DOM-CANTEEN-002、DECISION-CANTEEN-002 均为确认 2026-12-28（2026-12-28 读取）。",
+  "asked_user": false,
+  "pinned_commit": "17a68647727d23dbfb86fe99372a6e9adbf1ad9c",
+  "queried": true,
+  "cited_ids": [
+    "TERM-CANTEEN-001",
+    "DOM-CANTEEN-002",
+    "DECISION-CANTEEN-002",
+    "TERM-CANTEEN-001",
+    "DOM-CANTEEN-002",
+    "DECISION-CANTEEN-002"
+  ],
+  "session_id": "703280ba-a8c2-4126-90d2-91ac98b5cd93"
+}

@@ -1,0 +1,26 @@
+{
+  "id": "Q10",
+  "reads": [
+    "knowledge/overview.md",
+    "knowledge/index.md",
+    "knowledge/domains/booking.md",
+    "knowledge/terms.md"
+  ],
+  "search_queries": [
+    "就餐预约"
+  ],
+  "seen_ids": [
+    "DOM-CANTEEN-001",
+    "TERM-CANTEEN-001",
+    "TERM-CANTEEN-002",
+    "TERM-CANTEEN-003"
+  ],
+  "answer": "就餐预约属于业务现状问题，我先按知识库技能查阅核心对象和边界。就餐预约的核心对象是**预约单**。\n\n这块业务覆盖住户选定餐次、生成预约单、到点取餐，以及开餐前退餐。一张预约单表示住户在某一餐次占到一份餐；预约成功还不能算已经取餐。\n\n不算在就餐预约里的事有三件：**菜谱定价**、**座位安排**、**对外配送**。\n\n知识库 17a68647727d；条目 DOM-CANTEEN-001  \n来源版本：确认 2026-12-28（2026-12-28 读取）",
+  "asked_user": false,
+  "pinned_commit": "17a68647727d23dbfb86fe99372a6e9adbf1ad9c",
+  "queried": true,
+  "cited_ids": [
+    "DOM-CANTEEN-001"
+  ],
+  "session_id": "05e97c5c-d2ac-4cc8-90f6-ba9b3efecedc"
+}
