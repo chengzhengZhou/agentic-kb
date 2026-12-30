@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import re
 from dataclasses import dataclass
 from datetime import date, datetime, timedelta
 from pathlib import Path
@@ -92,10 +93,23 @@ def run_kb_lint(
     _check_stale(entries, findings, days, current)
     _check_length(kb_root, findings)
     _check_entry_limits(kb_root, findings)
+    _check_conventions(kb_root, findings)
 
     findings.sort(key=lambda item: (item.path, item.line, item.level, item.code, item.message))
     fail_count = sum(1 for item in findings if item.level == "FAIL")
     return findings, fail_count
+
+
+def _check_conventions(kb_root: Path, findings: list[Finding]) -> None:
+    """Every system file carries a conventions section (proposal 8.3, P2 design 3.2)."""
+    folder = kb_root / "knowledge" / "systems"
+    if not folder.is_dir():
+        return
+    for path in sorted(folder.glob("*.md")):
+        if not re.search(r"^##\s+约定\s*$", path.read_text(encoding="utf-8"), flags=re.MULTILINE):
+            findings.append(
+                Finding("WARN", "convention_missing", relpath(kb_root, path), 0, "系统文件缺少「## 约定」小节")
+            )
 
 
 def _collect_entries(kb_root: Path, findings: list[Finding], codes: set[str]) -> list:

@@ -2,7 +2,7 @@
   "schema_version": 1,
   "plugin": "kb",
   "marketplace": "agentic-kb",
-  "plugin_version": "0.2.0",
+  "plugin_version": "0.3.0",
   "kb_format_min": 1,
   "kb_format_max": 1,
   "restart_required": true,
@@ -16,6 +16,11 @@
       "version": "0.2.0",
       "date": "2026-12-29",
       "notes": "P1：本地文件与飞书文档、表格入库；版本追踪与增量比对；问答反馈草稿与提案提交；提案草稿检查与敏感信息检查。妙记通道暂不接入。"
+    },
+    {
+      "version": "0.3.0",
+      "date": "2026-12-30",
+      "notes": "P2：代码仓库入库，按系统的扫描子代理，提交号锁定与增量比对；文档与代码交叉核对；review 审核流程，采纳的提案落地合入。"
     }
   ]
 }

@@ -43,6 +43,8 @@ KIND_TO_CODE = {
     "path": ("secret_path", "含本机绝对路径"),
 }
 TITLE_COMMON_MIN = 4
+DECISIONS = ("采纳", "修改后采纳", "退回", "驳回")
+ADOPTING_DECISIONS = {"采纳", "修改后采纳"}
 
 
 def parse_proposal(text: str, relpath: str) -> dict:
@@ -108,6 +110,7 @@ def run_proposal_lint(kb_root: Path) -> tuple[list[Finding], int]:
         raise
     codes = set(domain_codes(meta))
     existing = _existing_entries(kb_root)
+    perspectives = _existing_perspectives(kb_root)
     findings: list[Finding] = []
     proposals_dir = kb_root / "proposals"
     for path in sorted(proposals_dir.glob("*.md")) if proposals_dir.is_dir() else []:
@@ -116,15 +119,67 @@ def run_proposal_lint(kb_root: Path) -> tuple[list[Finding], int]:
         proposal = parse_proposal(text, rel)
         if proposal["fields"].get("审核决定", "") not in {"", "待审"}:
             continue
-        _check_fields(proposal, rel, findings)
-        _check_entries(proposal, rel, codes, findings)
-        _check_refs(proposal, rel, existing, findings)
-        _check_secrets(text, rel, findings)
-        _check_duplicates(proposal, rel, existing, findings)
-        _check_evidence(proposal, rel, findings)
+        _lint_pending(proposal, rel, text, codes, existing, perspectives, findings)
     findings.sort(key=lambda item: (item.path, item.line, item.level, item.code, item.message))
     fail_count = sum(1 for item in findings if item.level == "FAIL")
     return findings, fail_count
+
+
+def lint_proposal_text(text: str, rel: str, kb_root: Path) -> tuple[list[Finding], int]:
+    """Lint one pending proposal that is not in the working copy yet, for review (P2 design 4.2 step 2)."""
+    meta = load_kb_yaml(kb_root)
+    codes = set(domain_codes(meta))
+    proposal = parse_proposal(text, rel)
+    findings: list[Finding] = []
+    _lint_pending(proposal, rel, text, codes, _existing_entries(kb_root), _existing_perspectives(kb_root), findings)
+    findings.sort(key=lambda item: (item.path, item.line, item.level, item.code, item.message))
+    fail_count = sum(1 for item in findings if item.level == "FAIL")
+    return findings, fail_count
+
+
+def _lint_pending(proposal, rel, text, codes, existing, perspectives, findings) -> None:
+    _check_fields(proposal, rel, findings)
+    _check_entries(proposal, rel, codes, findings)
+    _check_refs(proposal, rel, set(existing), findings)
+    _check_secrets(text, rel, findings)
+    _check_duplicates(proposal, rel, existing, findings)
+    _check_evidence(proposal, rel, findings)
+    _check_perspective(proposal, rel, perspectives, findings)
+
+
+def _check_perspective(proposal: dict, rel: str, perspectives: list[tuple[str, str, str]], findings: list[Finding]) -> None:
+    """Warn when a draft entry is about the same thing as an existing entry but with the other perspective."""
+    for entry in proposal["entries"]:
+        view = entry.fields.get("视角", "")
+        if view not in PERSPECTIVES or not entry.title:
+            continue
+        for entry_id, title, existing_view in perspectives:
+            if existing_view not in PERSPECTIVES or existing_view == view:
+                continue
+            common = _longest_common(entry.title, title)
+            if len(common) >= TITLE_COMMON_MIN:
+                findings.append(
+                    Finding(
+                        "WARN",
+                        "perspective_conflict",
+                        rel,
+                        entry.line,
+                        f"与 {entry_id} 视角矛盾：草稿为{view}，已有条目为{existing_view}，共同片段：{common}",
+                    )
+                )
+                break
+
+
+def _existing_perspectives(kb_root: Path) -> list[tuple[str, str, str]]:
+    items: list[tuple[str, str, str]] = []
+    for path in knowledge_markdown(kb_root):
+        rel = path.relative_to(kb_root).as_posix()
+        if rel in {"knowledge/overview.md", "knowledge/index.md"}:
+            continue
+        for entry in parse_entries_from_text(path.read_text(encoding="utf-8"), rel):
+            if entry.entry_id and ID_RE.fullmatch(entry.entry_id):
+                items.append((entry.entry_id, entry.title, entry.fields.get("视角", "")))
+    return items
 
 
 def _check_fields(proposal: dict, rel: str, findings: list[Finding]) -> None:
@@ -292,4 +347,13 @@ def _check_evidence(proposal: dict, rel: str, findings: list[Finding]) -> None:
         findings.append(Finding("WARN", "no_evidence", rel, proposal["field_lines"].get("证据", 1), "草稿没有附证据"))
 
 
-__all__ = ["Finding", "run_proposal_lint", "parse_proposal", "MetaError", "ENTRY_TYPES"]
+__all__ = [
+    "Finding",
+    "run_proposal_lint",
+    "lint_proposal_text",
+    "parse_proposal",
+    "MetaError",
+    "ENTRY_TYPES",
+    "PROPOSAL_ID_RE",
+    "DECISIONS",
+]

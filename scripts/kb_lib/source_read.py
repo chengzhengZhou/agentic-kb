@@ -12,6 +12,17 @@ import unicodedata
 from datetime import date
 from pathlib import Path
 
+from .code_sources import (
+    CodeSourceError,
+    changed_files,
+    checkout_commit,
+    diff_stat,
+    ensure_checkout,
+    is_text_path,
+    list_files,
+    read_commit,
+    update_map,
+)
 from .entries import parse_sources_from_text
 from .kb_meta import redact_secrets
 
@@ -56,6 +67,8 @@ def find_source(kb_root: Path, source_id: str):
 def channel_of(source) -> str:
     kind = source.fields.get("类型", "").strip()
     location = source.fields.get("获取位置", "").strip()
+    if kind == "代码仓库":
+        return "code"
     if kind == "妙记":
         return "minutes"
     if kind == "表格":
@@ -71,11 +84,20 @@ def channel_of(source) -> str:
     raise SourceNotFound(f"来源不是文档通道：{source.source_id}")
 
 
-def read_source(kb_root: Path, source_id: str, fixture_dir: Path | None = None, today: date | None = None) -> dict:
+def read_source(
+    kb_root: Path,
+    source_id: str,
+    fixture_dir: Path | None = None,
+    today: date | None = None,
+    repo: Path | None = None,
+    commit: str | None = None,
+) -> dict:
     source = find_source(kb_root, source_id)
     channel = channel_of(source)
     if channel == "minutes":
         raise ReadError("deferred_channel", "妙记通道暂未接入", "会议结论请用会议纪要文档入库")
+    if channel == "code":
+        return read_code_source(kb_root, source, today=today, repo=repo, commit=commit)
     location = source.fields.get("获取位置", "").strip()
 
     if fixture_dir is not None:
@@ -144,6 +166,89 @@ def read_source(kb_root: Path, source_id: str, fixture_dir: Path | None = None, 
         "lines": len(text.splitlines()),
         "text_path": f".cache/sources/{source_id}.txt",
         "diff_path": f".cache/sources/{source_id}.diff" if diff_lines else None,
+    }
+
+
+def read_code_source(
+    kb_root: Path,
+    source,
+    today: date | None = None,
+    repo: Path | None = None,
+    commit: str | None = None,
+) -> dict:
+    """Pin a code checkout to a commit, list its files and report changes since the last read (P2 design 3.5)."""
+    source_id = source.source_id
+    remote = source.fields.get("获取位置", "").strip()
+    read_at = (today or date.today()).isoformat()
+    if repo is not None:
+        checkout = repo.expanduser()
+        branch = ""
+        full = read_commit(checkout, commit)
+    else:
+        checkout, head, branch = ensure_checkout(source_id, remote)
+        full = checkout_commit(checkout, commit) if commit else head
+    files = [item for item in list_files(checkout, full) if item.strip()]
+    text_files = [item for item in files if is_text_path(item)]
+
+    target = snapshot_dir(kb_root)
+    target.mkdir(parents=True, exist_ok=True)
+    meta_path = target / f"{source_id}.json"
+    files_path = target / f"{source_id}.files"
+    diff_path = target / f"{source_id}.diff"
+
+    previous_version = None
+    if meta_path.is_file():
+        try:
+            previous_version = str(json.loads(meta_path.read_text(encoding="utf-8")).get("version") or "") or None
+        except (OSError, json.JSONDecodeError):
+            previous_version = None
+
+    changed = None
+    changes: list[dict[str, str]] = []
+    stat = ""
+    if previous_version is not None:
+        changed = previous_version != f"commit {full}"
+        old_commit = previous_version.removeprefix("commit ")
+        if changed:
+            changes = changed_files(checkout, old_commit, full)
+            stat = diff_stat(checkout, old_commit, full)
+
+    version = f"commit {full}"
+    files_path.write_text("\n".join(files) + "\n", encoding="utf-8")
+    meta_path.write_text(
+        json.dumps({"schema": 1, "version": version, "read_at": read_at}, ensure_ascii=False) + "\n",
+        encoding="utf-8",
+    )
+    if changes:
+        lines = [f"# {source_id} {previous_version} -> {version}", ""]
+        lines += [f"{item['status']}\t{item['path']}" + (f"\t(from {item['from']})" if item.get("from") else "") for item in changes]
+        if stat:
+            lines += ["", stat]
+        diff_path.write_text("\n".join(lines) + "\n", encoding="utf-8")
+    elif diff_path.exists():
+        diff_path.unlink()
+    if repo is None:
+        update_map(source_id, remote, full, branch, today or date.today())
+
+    registered = source.fields.get("版本", "").strip() or None
+    return {
+        "ok": True,
+        "source": source_id,
+        "type": source.fields.get("类型", "").strip(),
+        "channel": "code",
+        "version": version,
+        "registered_version": registered,
+        "previous_version": previous_version,
+        "changed": changed,
+        "read_at": read_at,
+        "commit": full,
+        "branch": branch or None,
+        "repo": str(checkout),
+        "files": len(files),
+        "text_files": len(text_files),
+        "changes": changes,
+        "files_path": f".cache/sources/{source_id}.files",
+        "diff_path": f".cache/sources/{source_id}.diff" if changes else None,
     }
 
 
@@ -274,4 +379,12 @@ def normalize_csv(text: str) -> str:
     return normalize_text("\n".join(rows))
 
 
-__all__ = ["ReadError", "SourceNotFound", "read_source", "snapshot_dir", "channel_of", "normalize_text"]
+__all__ = [
+    "CodeSourceError",
+    "ReadError",
+    "SourceNotFound",
+    "read_source",
+    "snapshot_dir",
+    "channel_of",
+    "normalize_text",
+]

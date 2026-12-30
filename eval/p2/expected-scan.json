@@ -1,0 +1,61 @@
+{
+  "source": "code-sample-svc",
+  "entries": [
+    {
+      "type": "SYS",
+      "title_keys": ["样例"],
+      "conclusion_keys": ["申请"],
+      "perspective": "现状",
+      "confidence": "confirmed"
+    },
+    {
+      "type": "SYS",
+      "title_keys": ["对外能力"],
+      "conclusion_keys": ["退订", "核销"],
+      "perspective": "现状",
+      "confidence": "confirmed"
+    },
+    {
+      "type": "SYS",
+      "title_keys": ["依赖"],
+      "conclusion_keys": ["账本"],
+      "perspective": "现状",
+      "confidence": "confirmed"
+    },
+    {
+      "type": "RULE",
+      "title_keys": ["申请", "7 天"],
+      "conclusion_keys": ["7 天", "拒绝"],
+      "perspective": "现状",
+      "confidence": "confirmed"
+    },
+    {
+      "type": "RULE",
+      "title_keys": ["退订", "2 小时"],
+      "conclusion_keys": ["2 小时"],
+      "perspective": "现状",
+      "confidence": "confirmed"
+    },
+    {
+      "type": "RULE",
+      "title_keys": ["上限"],
+      "conclusion_keys": ["3"],
+      "perspective": "现状",
+      "confidence": "confirmed"
+    },
+    {
+      "type": "FLOW",
+      "title_keys": ["状态"],
+      "conclusion_keys": ["爽约"],
+      "perspective": "现状",
+      "confidence": "confirmed"
+    },
+    {
+      "type": "DATA",
+      "title_keys": ["样例申请"],
+      "conclusion_keys": ["样例系统"],
+      "perspective": "现状",
+      "confidence": "confirmed"
+    }
+  ]
+}

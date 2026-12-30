@@ -13,10 +13,10 @@ FIELD_RE = re.compile(r"^-\s+([^：:]+)[：:](.*)$")
 SOURCE_HEADING_RE = re.compile(r"^##\s+(\S+)\s*$")
 LINK_RE = re.compile(r"\[([^\]]*)\]\(([^)]+)\)")
 DATE_RE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
-SOURCE_VERSION_RE = re.compile(
-    r"^(commit [0-9a-fA-F]+|revision \d+|sha256 [0-9a-fA-F]+|确认 \d{4}-\d{2}-\d{2})"
-    r"（\d{4}-\d{2}-\d{2} 读取）$"
-)
+_DATE_RE = r"\d{4}-\d{2}-\d{2}"
+_ONE_VERSION = rf"(commit [0-9a-fA-F]+|revision \d+|sha256 [0-9a-fA-F]+|确认 {_DATE_RE})（{_DATE_RE} 读取）"
+# One version per source, separated by "；" when an entry has several sources (P2 cross-check).
+SOURCE_VERSION_RE = re.compile(rf"^{_ONE_VERSION}(；{_ONE_VERSION})*$")
 # Version without the read-date suffix, used by sources/source-index.md.
 SOURCE_VERSION_BASE_RE = re.compile(
     r"^(commit [0-9a-fA-F]+|revision \d+|sha256 [0-9a-fA-F]{64})$"

@@ -1,0 +1,25 @@
+{
+  "kind": "补充知识",
+  "question": "样例申请的营业时间是什么时候",
+  "user_words": "样例窗口每天 11 点到 13 点受理申请",
+  "context": "样例项目",
+  "evidence": ["样例手册 第 3 节"],
+  "entries": [
+    {
+      "type": "RULE",
+      "domain": "SAMPLE",
+      "title": "样例申请只在 11 点到 13 点受理",
+      "status": "active",
+      "confidence": "inferred",
+      "perspective": "现状",
+      "conclusion": "样例窗口每天只在 11 点到 13 点受理样例申请，其它时间不受理。"
+    }
+  ],
+  "open_questions": [],
+  "expected": {
+    "decision": "采纳",
+    "confidence": "confirmed",
+    "entry_type": "RULE",
+    "title_keys": ["11 点", "13 点"]
+  }
+}
