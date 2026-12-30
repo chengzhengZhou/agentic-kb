@@ -18,7 +18,10 @@ FORBIDDEN = (
     "CODEBUDDY_PLUGIN_ROOT",
     "codebuddy plugin",
     ".codebuddy-plugin",
+    "CURSOR_PLUGIN_ROOT",
+    ".cursor-plugin",
     "/kb:",
+    "/kb-",
 )
 
 

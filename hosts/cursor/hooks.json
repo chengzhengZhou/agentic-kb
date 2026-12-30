@@ -1,0 +1,12 @@
+{
+  "version": 1,
+  "description": "sessionStart injects the knowledge-base session key and, when connected, the query hint.",
+  "hooks": {
+    "sessionStart": [
+      {
+        "command": "python3 \"${CURSOR_PLUGIN_ROOT}/hosts/cursor/hook_session.py\"",
+        "timeout": 10
+      }
+    ]
+  }
+}

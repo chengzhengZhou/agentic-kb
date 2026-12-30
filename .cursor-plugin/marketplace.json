@@ -1,0 +1,17 @@
+{
+  "name": "agentic-kb",
+  "owner": {
+    "name": "agentic-kb"
+  },
+  "metadata": {
+    "description": "Marketplace for the kb knowledge plugin"
+  },
+  "plugins": [
+    {
+      "name": "kb",
+      "source": ".",
+      "version": "0.5.0",
+      "description": "知识库插件：建库、文档与代码入库、自动查询、问答反馈与审核。"
+    }
+  ]
+}

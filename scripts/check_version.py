@@ -44,6 +44,17 @@ def main(argv: list[str] | None = None) -> int:
         errors.append(
             f"marketplace.json version {market_version!r} 不等于 plugin_version {expected!r}"
         )
+    for manifest_dir in sorted(root.glob(".*-plugin")):
+        if manifest_dir.name == ".claude-plugin":
+            continue
+        host_market = manifest_dir / "marketplace.json"
+        if not host_market.is_file():
+            continue
+        host_market_version = _read_marketplace_version(host_market, plugin_name)
+        if host_market_version != expected:
+            errors.append(
+                f"{manifest_dir.name}/marketplace.json version {host_market_version!r} 不等于 plugin_version {expected!r}"
+            )
     if errors:
         for item in errors:
             sys.stdout.write(item + "\n")

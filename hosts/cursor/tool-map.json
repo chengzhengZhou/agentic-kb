@@ -1,0 +1,10 @@
+{
+  "读文件": "Read",
+  "写文件": [
+    "Write",
+    "StrReplace"
+  ],
+  "执行命令": "Shell",
+  "问用户": "AskQuestion",
+  "派发子代理": "Task（subagent_type 取插件命名空间下的代理名，例如 kb:scan-rule）"
+}
