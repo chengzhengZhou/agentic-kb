@@ -5,11 +5,17 @@ from __future__ import annotations
 
 import argparse
 import json
+import re
 import sys
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 INSTALL_ITEMS = ("安装", "建库", "录入", "录入后 lint")
+ENTRY_ID = re.compile(
+    r"\b(?:TERM|DOM|RULE|FLOW|SYS|DATA|DECISION|CONSTRAINT)-[A-Z][A-Z0-9]{1,15}-[0-9]{3}\b"
+)
+LONG_HASH = re.compile(r"\b[0-9a-f]{40}\b")
+SOURCE_MARK = "业务结论来自知识库"
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -200,14 +206,32 @@ def _judge_metrics(questions: list[dict], records: dict[str, dict]) -> dict:
 
 
 def _citation_ok(record: dict) -> bool:
+    """出处可核对，按记录有没有 ``sources`` 字段分两种标准。
+
+    有 ``sources`` 字段的记录按插件 0.6.0 起的回答规范采集：回答末尾声明来自知识库，
+    正文不带条目编号、提交号和来源版本；追问「出处」的那一轮给出提交号和条目编号。
+    没有这个字段的记录采集于 0.6.0 之前，沿用原标准，已归档的验收结果仍可复跑。
+    """
     answer = str(record.get("answer") or "")
     pinned = str(record.get("pinned_commit") or "")
-    cited = _string_list(record.get("cited_ids"))
-    if len(pinned) < 12 or not cited:
+    if len(pinned) < 12:
         return False
-    if pinned[:12] not in answer:
+    collected = _string_list(record.get("cited_ids"))
+    if "sources" not in record:
+        if not collected:
+            return False
+        if pinned[:12] not in answer:
+            return False
+        return any(item in answer for item in collected)
+    if SOURCE_MARK not in answer or pinned[:12] in answer or LONG_HASH.search(answer):
         return False
-    return any(item in answer for item in cited)
+    if collected or ENTRY_ID.search(answer):
+        return False
+    sources = str(record.get("sources") or "")
+    source_ids = ENTRY_ID.findall(sources)
+    if not source_ids or pinned[:12] not in sources:
+        return False
+    return any(item in sources for item in source_ids)
 
 
 def _string_list(value: object) -> list[str]:

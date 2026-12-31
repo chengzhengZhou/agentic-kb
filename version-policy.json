@@ -2,7 +2,7 @@
   "schema_version": 1,
   "plugin": "kb",
   "marketplace": "agentic-kb",
-  "plugin_version": "0.5.0",
+  "plugin_version": "0.6.0",
   "kb_format_min": 1,
   "kb_format_max": 1,
   "restart_required": true,
@@ -30,7 +30,12 @@
     {
       "version": "0.5.0",
       "date": "2026-12-30",
-      "notes": "P4（宿主扩张）：新增 Cursor 宿主适配，清单为 .cursor-plugin/plugin.json。会话启动 Hook 把 Cursor 的 sessionStart 输入输出译成共享正文。公开入口投影为 /kb-init 等技能。共享核心的命令、流程、技能、子代理没有为这个宿主改动。"
+      "notes": "P4（宿主扩张）：新增 Cursor 宿主适配，清单为 .cursor-plugin/plugin.json。会话启动 Hook 把 Cursor 的 sessionStart 输出输出译成共享正文。公开入口投影为 /kb-init 等技能。共享核心的命令、流程、技能、子代理没有为这个宿主改动。"
+    },
+    {
+      "version": "0.6.0",
+      "date": "2026-12-31",
+      "notes": "回答默认不带条目编号、提交号和来源版本，末尾只写一行来源标记；追问出处，或 ask 的参数以「带出处」开头时才列出。回答规范新增「结论跟着条目走」。三个宿主的会话提示同步修改。知识库模板 AGENTS.md 写明来源写法只管写条目。"
     }
   ]
 }
